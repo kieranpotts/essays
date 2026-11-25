@@ -20,6 +20,9 @@ Kieran Potts, 22 November 2026
 :link-tpl-specs:     https://github.com/kieranpotts/specs
 :link-willison:      https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
 
+// TODO: Finish me!!!
+// TODO: Add notes on personal workstation.
+
 I've spent much of 2026 rethinking how I work with AI coding xref:garden::agent.adoc[agents]. This post is a snapshot of where I'm at now. New models, harnesses, and tools arrive every day, but the broad categories they fall into look increasingly stable. Meanwhile, my new ways of working are settling into a consistent pattern. So it's time to do a write-up.
 
 It has been fun. AI has revived my love of programming. I no longer work alone on my pet projects. Even when I'm working solo, it feels like collaboration. It's a less lonely craft.
