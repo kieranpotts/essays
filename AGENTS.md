@@ -11,12 +11,11 @@ repository to <https://kieranpotts.com/essays>.
 
 ## Tech stack
 
-- AsciiDoc, built with [Antora](https://antora.org/) (see `src/antora.yml`).
+- **AsciiDoc**, built with [**Antora**](https://antora.org/).
 
-- The shared pre-commit `validate-commit-message` hook, wired in via the
-  `commit-msg` git hook.
+- The **pre-commit** framework is used for commit validation.
 
-- GitHub Actions, for commit-message validation and label sync.
+- **GitHub Actions** for CI.
 
 ## Project structure
 
@@ -31,13 +30,12 @@ repository to <https://kieranpotts.com/essays>.
 - [**`src/feeds/`**](./src/feeds) — Generated `rss.xml`, `atom.xml`, and
   `feed.json` syndication feeds.
 
-- [**`src/docinfo.html`**](./src/docinfo.html),
-  [**`src/docinfo-footer.html`**](./src/docinfo-footer.html) — Injected HTML
+- [**`src/docinfo.html`**](./src/docinfo.html)**,
+  [**`src/docinfo-footer.html`**](./src/docinfo-footer.html)** — Injected HTML
   head/footer content for the built site.
 
-- [**`.pre-commit-config.yaml`**](./.pre-commit-config.yaml) — Pre-commit hooks
-  configuration, consuming the shared pre-commit `validate-commit-message`
-  hook.
+- [**`.pre-commit-config.yaml`**](./.pre-commit-config.yaml)** — Pre-commit
+  hooks configuration.
 
 ## Rules
 
@@ -55,6 +53,6 @@ repository to <https://kieranpotts.com/essays>.
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
-- [**TS-19: Search Engine Optimization (SEO)**](https://kieranpotts.com/standards/019/AGENTS.md)
-- [**TS-28: AsciiDoc**](https://kieranpotts.com/standards/028/AGENTS.md)
+- **[TS-28: AsciiDoc](https://kieranpotts.com/standards/028/AGENTS.md)**
+- **[TS-9: Version Control](https://kieranpotts.com/standards/009/AGENTS.md)**
+- **[TS-19: Search Engine Optimization (SEO)](https://kieranpotts.com/standards/019/AGENTS.md)**
