@@ -1,5 +1,7 @@
 # Essays
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **Source content for my blog, published at https://kieranpotts.com/essays.**
 
 ## Publishing a new post
