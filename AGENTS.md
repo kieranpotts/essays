@@ -11,11 +11,12 @@ repository to <https://kieranpotts.com/essays>.
 
 ## Tech stack
 
-- **AsciiDoc**, built with [**Antora**](https://antora.org/).
+- AsciiDoc, built with [Antora](https://antora.org/) (see `src/antora.yml`).
 
-- The **pre-commit** framework is used for commit validation.
+- The shared pre-commit `validate-commit-message` hook, wired in via the
+  `commit-msg` git hook.
 
-- **GitHub Actions** for CI.
+- GitHub Actions, for commit-message validation and label sync.
 
 ## Project structure
 
@@ -30,10 +31,13 @@ repository to <https://kieranpotts.com/essays>.
 - [**`src/feeds/`**](./src/feeds) — Generated `rss.xml`, `atom.xml`, and
   `feed.json` syndication feeds.
 
-- [**`src/docinfo.html`**](./src/docinfo.html), [**`src/docinfo-footer.html`**](./src/docinfo-footer.html) —
-  Injected HTML head/footer content for the built site.
+- [**`src/docinfo.html`**](./src/docinfo.html),
+  [**`src/docinfo-footer.html`**](./src/docinfo-footer.html) — Injected HTML
+  head/footer content for the built site.
 
-- [**`.pre-commit-config.yaml`**](./.pre-commit-config.yaml) — Pre-commit config.
+- [**`.pre-commit-config.yaml`**](./.pre-commit-config.yaml) — Pre-commit hooks
+  configuration, consuming the shared pre-commit `validate-commit-message`
+  hook.
 
 ## Rules
 
@@ -42,6 +46,9 @@ repository to <https://kieranpotts.com/essays>.
 
 - Commit messages MUST follow the `<type>: <description>` format
   enforced by the shared `validate-commit-message` pre-commit hook and CI.
+
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
 
 ## References
 
