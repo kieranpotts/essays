@@ -1,8 +1,9 @@
 # Essays
 
 Long-form essays, structured as an [**Antora**](https://antora.org/) component,
-and built and deployed by the [`website`](https://github.com/kieranpotts/website)
-repository to <https://kieranpotts.com/essays>.
+and built and deployed by the
+[`website`](https://github.com/kieranpotts/website) repository to
+<https://kieranpotts.com/essays>.
 
 > [!IMPORTANT]
 > The capitalized words REQUIRED, MUST, MUST NOT, RECOMMENDED, SHOULD,
@@ -36,6 +37,11 @@ repository to <https://kieranpotts.com/essays>.
 
 - [**`.pre-commit-config.yaml`**](./.pre-commit-config.yaml)** — Pre-commit
   hooks configuration.
+
+## Tools
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
 
 ## Rules
 
