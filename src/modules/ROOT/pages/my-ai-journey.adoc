@@ -20,6 +20,13 @@ Kieran Potts, 22 November 2026
 :link-tpl-specs:     https://github.com/kieranpotts/specs
 :link-willison:      https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
 
+I've spent much of 2026 rethinking how I work with AI coding
+xref:garden::agent.adoc[agents]. This post is a snapshot of where I'm at now.
+
+New models, harnesses, and tools arrive every day, but the broad categories they
+fall into look increasingly stable. Meanwhile, my new ways of working are
+settling into a consistent pattern, too. So it's time to do a write-up.
+
 One of the more curious consequences of my adoption of AI coding
 xref:garden::agent.adoc[agents] is that I now have quite an elaborate software
 development process for projects on which I'm the only developer!
