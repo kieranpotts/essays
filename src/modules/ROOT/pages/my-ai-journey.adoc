@@ -32,7 +32,7 @@ xref:garden::agent.adoc[agents] is that I now have quite an elaborate software
 development process for projects on which I'm the only developer!
 
 I have a product manager, a software architect, any number of programmers and
-software testers, a code reviewer, a security analyst and, for good measure, a
+software testers, a code reviewer, a security analyst, and, for good measure, a
 technical proofreader. Some are little more than glorified
 xref:garden::rubber-ducking.adoc[rubber ducks]. Others I can leave to get on
 with their work, with varying degrees of supervision. Each has its own
@@ -49,17 +49,13 @@ experience, particularly working on my pet projects, has been that it's
 rekindled my love of computer programming.
 
 For one thing, I can get up to speed in unfamiliar problem domains and find my
-way around large, unfamiliar codebases much quicker than I could previously. And
+way around large, unfamiliar codebases more quickly than I could previously. And
 it's a great way to learn a new programming language on the job. (I'm loving
 getting to know Kotlin at the moment.)
 
 But the thing that's given me most pleasure, and which I hadn't anticipated at
-all, is that even when I'm working on my own I have someone to bounce ideas off.
+all, is that, even when I'm working on my own, I have someone to bounce ideas off.
 Computer programming can be quite a lonely occupation.
-
-New models and tools appear in my news feed daily. But my ways of working with
-them have settled down sufficiently that I thought it was about time I did a
-write-up. So here's a snapshot of where I'm at towards the end of 2026.
 
 == How do you know it works?
 
@@ -67,14 +63,14 @@ Take a very simple example from this blog.
 
 The publication date of each of my blog posts is included in the byline,
 immediately below the title. When I build my website, a script extracts the date
-from this line and uses it to generate the RSS, Atom and JSON feeds.
+from this line and uses it to generate the RSS, Atom, and JSON feeds.
 
 What happens if I omit the date, or write it in a format that the script doesn't
 recognize?
 
 The website builds successfully. The blog post is published. If you visit my
-website you'll be able to read it. But if you subscribe to my blog via any of
-the feeds you'll be none the wiser. The script quietly skips over the post.
+website, you'll be able to read it. But if you subscribe to my blog via any of
+the feeds, you'll be none the wiser. The script quietly skips over the post.
 
 Now, suppose I ask an AI coding agent to add a new post to my blog. How do I
 satisfy myself that it's done the job properly?
@@ -95,14 +91,14 @@ part of my continuous integration process. (It also checks that I've remembered
 to add a link to the new post from the index page!)
 
 Crucially, the agent can run this program, too. It can discover for itself that
-it's made a mistake, correct the mistake and verify the correction, all without
+it's made a mistake, correct the mistake, and verify the correction, all without
 any intervention from me.
 
-Extend this principle to as much of the software development process as you can
+Extend this principle to as much of the software development process as you can,
 and you're well on the way to practicing
 xref:garden::agentic-engineering.adoc[agentic engineering].
 
-To an onlooker this might look very much like vibe coding. In neither case does
+To an onlooker, this might look very much like vibe coding. In neither case does
 anybody necessarily read every line of the code. But vibe coding takes away the
 review and puts nothing in its place. Agentic engineering replaces it with
 checks that produce the same answer however confident the agent is in its work.
@@ -114,23 +110,23 @@ I still review the work of my agents.
 
 == Agentic waterfall
 
-When I started out I made the assumption that to get the most out of AI coding
-agents I'd need to double down on good old-fashioned software engineering
-practices. In particular I'd want lots and lots of feedback on the quality of
+When I started out, I made the assumption that, to get the most out of AI coding
+agents, I'd need to double down on good old-fashioned software engineering
+practices. In particular, I'd want lots and lots of feedback on the quality of
 the evolving software, as early and as frequently as possible.
 
-So far this assumption has held good.
+So far, this assumption has held good.
 
 Program code has never been cheaper to produce, and I've never had less reason
-to take it on trust. If anything I'm even less inclined than I was previously to
+to take it on trust. If anything, I'm even less inclined than I was previously to
 review massive changesets. There's a good chance that mine will be the first
 pair of eyes ever to have looked at any of this code. And in the time it takes
 me to review one such changeset, my team of programmers could have produced
 several more!
 
 I want to make changes to my software in very small increments. For each
-increment I go through much the same process of requirements analysis, design,
-planning, construction, testing and review as I have done throughout my career.
+increment, I go through much the same process of requirements analysis, design,
+planning, construction, testing, and review as I have done throughout my career.
 Nowadays I'm much more explicit about where one activity ends and the next
 begins, because I may want to employ a different agent for each.
 
@@ -152,7 +148,7 @@ Out pops the finished product. If you don't like the result, tweak the
 specification and have another go.
 
 Some would go so far as to say that you should never debug the code, only
-fine-tune the specification. To my mind that's just vibe coding by another name.
+fine-tune the specification. To my mind, that's just vibe coding by another name.
 
 I subscribe to the idea that the specification, and not the code, should be the
 xref:garden::single-source-of-truth.adoc[source of truth] for the intended
@@ -170,7 +166,7 @@ I publish two posts on the same day? What if I backdate a post? What if I make a
 substantial revision to an old post and I'd quite like subscribers to know about
 it?
 
-It's in the course of designing, building and, above all, _using_ software that
+It's in the course of designing, building, and, above all, _using_ software that
 we discover much of what we require of it. As
 xref:mythical-man-month-50.adoc[Fred Brooks observed], deciding precisely what
 to build is the hardest part of the job.
@@ -180,9 +176,9 @@ deliberating over what to do about the second.
 
 == Documentation
 
-A couple of years ago I
+A couple of years ago, I
 xref:rfcs.adoc[made the case for keeping a log of technical decisions]. Program
-code, tests and architectural diagrams tell you a great deal about what a
+code, tests, and architectural diagrams tell you a great deal about what a
 software system does and how it works. It's much more difficult to piece
 together from these artifacts the history of how the system came to be the way
 it is.
@@ -191,7 +187,7 @@ My argument then was that, as people gradually leave a project, this knowledge
 is lost to their successors. It hadn't occurred to me at the time that I'd soon
 be onboarding new developers to my projects several times a day!
 
-Every time I start a new agent session I have much the same problem. How do I
+Every time I start a new agent session, I have much the same problem. How do I
 bring my new recruit up to speed? What does it need to know to do this
 particular piece of work? Where can it go to find out more?
 
@@ -200,7 +196,7 @@ xref:garden::context-engineering.adoc[context engineering], in my experience,
 boils down to good documentation.
 
 Nearly all my code repositories now have an `AGENTS.md` file in the root
-directory. Typically this contains a brief description of the project, a guided
+directory. Typically, this contains a brief description of the project, a guided
 tour of the directory structure, instructions for building and testing the
 software, and links to the relevant technical standards, with notes on when to
 refer to each.
@@ -224,11 +220,11 @@ xref:garden::version-control.adoc[version control].
 * *{link-tpl-risks}[Risks].* The security and privacy risks the system carries.
 
 Each type of document has its own lifecycle. A proposal to change the
-requirements, for example, moves from draft, to proposed, to accepted, to
+requirements, for example, moves from draft to proposed to accepted to
 released. Bundled with the templates are little agent skills for managing these
 transitions.
 
-I can branch, diff, review and merge proposed changes to the requirements of a
+I can branch, diff, review, and merge proposed changes to the requirements of a
 system in exactly the same way as I can changes to its program code. I get an
 audit trail for free, and the means to roll back a decision I've come to regret.
 
@@ -238,7 +234,7 @@ reviewing, etc.
 
 One design decision I've made is to keep all these skills independent of one
 another. The design skill has no knowledge of the planning skill. The output
-from one is a document which I can read, comment on, amend and, when I'm happy
+from one is a document which I can read, comment on, amend, and, when I'm happy
 with it, supply as xref:garden::context.adoc[context] to an agent doing the
 planning. I might do the planning six weeks later, using a different model in a
 different tool.
@@ -266,7 +262,7 @@ For everything else, it pays to be very clear about whose responsibility it is
 to do what. I give each agent a fairly narrow remit and only the tools it needs
 to do its job. I don't particularly want my code reviewer making changes to the
 code under review. An agent with a narrow remit has less scope to wander off,
-too, and in my experience it's less inclined to make things up.
+too, and in my experience, it's less inclined to make things up.
 
 There's another very good reason for separating out the roles of programmer and
 reviewer. Ask an agent to review a piece of code it's just written and, in my
@@ -275,7 +271,7 @@ reasoning by which it arrived at this particular implementation is still there
 in its context window.
 
 So I start a fresh session for the review, preferably with a different model. I
-supply the reviewer with the changeset, the specification and the standards
+supply the reviewer with the changeset, the specification, and the standards
 against which I want the work evaluated. And I'm careful how I phrase the
 question.
 
@@ -293,14 +289,14 @@ leaves me with more moving parts to look after.
 
 === Testing
 
-Of all the program code generated by agents, the code I scrutinize most
-carefully is the automated tests.
+Of all the code my agents generate, I scrutinize the automated tests most
+carefully.
 
 If an agent misunderstands a requirement, writes a test based on its
-misunderstanding and then writes the application code to make the test pass,
+misunderstanding, and then writes the application code to make the test pass,
 what have we learned when the test passes?
 
-Where practical I prefer to work test-first. I write the test and get the agent
+Where practical, I prefer to work test-first. I write the test and get the agent
 to make it pass. And my agents need my express permission to modify existing
 tests. There are, after all, two ways of getting a failing test to pass!
 
@@ -319,8 +315,8 @@ coverage.
 I review changes to package manifests and lockfiles, too. Language models have a
 habit of inventing plausible names for packages that don't exist, and attackers
 have taken to registering packages under those very names. So before agreeing to
-take on a new dependency I check the package in the registry, who publishes it
-and its release history. And a lockfile diff is long, machine-generated and
+take on a new dependency, I check the package's registry entry, its publisher,
+and its release history. And a lockfile diff is long, machine-generated, and
 exceedingly dull, which makes it an excellent place to hide a substituted
 package.
 
@@ -332,26 +328,26 @@ more time and get on with the next job.
 
 Birgitta Böckeler makes a
 {link-bockeler}[useful distinction between _guides_ and _sensors_]. My
-`AGENTS.md` files, technical standards and skills are examples of guides. They
+`AGENTS.md` files, technical standards, and skills are examples of guides. They
 tell the agent how I'd like the work done. My little program for checking the
 dates of blog posts is an example of a sensor. It tells the agent when it's got
 something wrong.
 
 Correcting the output fixes one mistake, once. So when an agent gets something
-wrong I try to work out which of the two was missing. Did the agent not know the
+wrong, I try to work out which of the two was missing. Did the agent not know the
 rule? That's a gap in a guide. Did nothing catch it breaking the rule? That's a
 missing sensor. Close the gap and I shouldn't have to make the same correction
 in every future session.
 
 I could add a paragraph to my instructions for writing blog posts explaining the
-significance of the date format. Or I could write the check. Ideally I'd do
+significance of the date format. Or I could write the check. Ideally, I'd do
 both. And, of course, the check works equally well on blog posts I write all by
 myself.
 
 My collection of skills is gradually accumulating sensors of its own. There's a
 validator script that every skill has to pass.
 
-Taken to its logical conclusion, the only things I should be writing by hand are
+If I take this to its logical conclusion, I should write just two things by hand –
 the guides and the sensors. Try not to write anything else! I still make small
 changes by hand following a review, but I treat each one as a hint that a guide
 or a sensor needs some work.
@@ -359,12 +355,12 @@ or a sensor needs some work.
 === Version control
 
 If I could offer just one practical tip to anyone getting started with coding
-agents it would be to prevent them from committing their changes to version
+agents, it would be to prevent them from committing their changes to version
 control.
 
 I want the end result of an agent's work to be a dirty working tree. I can then
 review the diff at my leisure, discard some of the changes, make further changes
-of my own and decide how best to organize what's left into a series of commits,
+of my own, and decide how best to organize what's left into a series of commits,
 each with an explanation of why I've made the change.
 
 Everything I commit in my name, I own. I don't think I could reasonably expect
@@ -372,19 +368,19 @@ to absolve myself of xref:garden::accountability.adoc[responsibility] for a
 production incident on the grounds that I didn't write the offending line of
 code. Imagine trying that one on a customer!
 
-For a long time I prevented agents from staging, committing or pushing changes
+For a long time, I prevented agents from staging, committing, or pushing changes
 from within my development container. I did all my commits from the host
 machine.
 
 I ought to confess that I've relaxed this rule recently, for the convenience of
-being able to use Git from within the container myself. On my personal projects
+being able to use Git from within the container myself. On my personal projects,
 I now instruct agents, via `AGENTS.md`, to leave my changes unstaged and
 uncommitted unless I explicitly ask them to do otherwise.
 
 They _mostly_ do as they're told.
 
 I'm prepared to live with this arrangement on my pet projects. It's easy enough
-to undo a local commit. On a commercial project I'd want the restriction
+to undo a local commit. On a commercial project, I'd want the restriction
 enforced by the environment. Instructions to an agent are really little more
 than prayers.
 
@@ -412,27 +408,27 @@ so that I need to trust them less.
 
 I have two quite distinct ways of working with AI coding agents.
 
-For the development of substantial new features I'm very much _at the keyboard_.
+For the development of substantial new features, I'm very much _at the keyboard_.
 I'm in almost continuous conversation with an agent, trying out ideas, reviewing
 its work as it goes along and frequently changing my mind. I mostly use
-{link-claude-code}[Claude Code] for this, in VS Code, Zed or a terminal.
+{link-claude-code}[Claude Code] for this, in VS Code, Zed, or a terminal.
 
 Claude Code does rather a lot behind the scenes to manipulate the context. That
 suits me well enough when I'm there to steer, but I find it makes a poor
 foundation for repeatable workflows.
 
-At the other extreme there are lots of little incremental improvements I can
+At the other extreme, there are lots of little incremental improvements I can
 make to my software, each of which I can describe quite precisely and leave an
 agent to get on with while I do something else. I'm finding the smaller language
 models I can run on my own workstation are particularly good for this sort of
 work.
 
-For these jobs I mostly use {link-pi}[Pi] in a terminal multiplexer. (I've been
-alternating between tmux, Zellij and Herdr.) Often I'm working in the adjacent
+For these jobs, I mostly use {link-pi}[Pi] in a terminal multiplexer. (I've been
+alternating between tmux, Zellij, and Herdr.) Often I'm working in the adjacent
 pane. I keep an eye on progress and always review the results.
 
 I've reorganized my entire personal workspace around Git worktrees. For each
-project I have a bare clone of the repository and alongside it a separate
+project, I have a bare clone of the repository and, alongside it, a separate
 working tree for each branch I have checked out. So I can give an agent a
 working copy of a project all to itself and carry on working on the same project
 myself, without us tripping over one another's feet.
@@ -447,7 +443,7 @@ which makes it very easy to chop and change models in Pi.
 My workstation has a single discrete AMD graphics card with 32 GB of video RAM.
 I run Ollama on ROCm. The figure of interest to me when evaluating a model is
 how much memory it consumes _in use_. As well as fitting the model itself into
-video RAM I need to allow for the memory consumed as the context window fills
+video RAM, I need to allow for the memory consumed as the context window fills
 up.
 
 I've settled on a context window of 32,768 tokens for most of my local models. I
@@ -464,34 +460,34 @@ make that choice for each step in the process, not for the project as a whole,
 and each of my skills has a note of the class of model I recommend for it. A
 small, well-specified job is within reach of a modest model running on my own
 machine. A large, vague one will defeat even the most capable. For the likes of
-architectural reviews and threat modeling I find it's well worth paying for
+architectural reviews and threat modeling, I find it's well worth paying for
 access to the frontier models.
 
 === Agent harnesses
 
-I've experimented with Codex CLI, Amp, Factory Droid and OpenCode, amongst
+I've experimented with Codex CLI, Amp, Factory Droid, and OpenCode, amongst
 others. I used OpenCode a lot earlier in the summer and I think it's an
 excellent choice if you want something that works out of the box. I eventually
 settled on Pi because of the ease with which I could adapt it to my own ends.
 
-Pi is closer to a framework for building your own harness than a finished
+Pi is closer to a framework for building your own harness than to a finished
 product. Its system prompt is under 1,000 tokens, roughly a tenth of the size of
 Claude Code's, and I can replace it entirely if I want to. There are no
-subagents, no plan mode and no to-do list, all by design. If I want any of these
-things I can install a third-party package, or ask a capable model to write me
+subagents, no plan mode, and no to-do list, all by design. If I want any of these
+things, I can install a third-party package or ask a capable model to write me
 an extension.
 
 Nor does Pi have any security controls out of the box. This, too, is deliberate.
-Most harnesses ask you to approve each action. Before long you're pressing
+Most harnesses ask you to approve each action. Before long, you're pressing
 "`accept`" without reading the question. Pi's philosophy is that you should be
 protecting your system by running the agent in a container.
 
 I've invested a ridiculous amount of time in evaluating and customizing these
 tools. I expect that one of them will eventually emerge as the industry
-favorite, much as VS Code has among code editors. In the meantime a model can be
-deprecated, repriced or quietly degraded, and a harness can change direction or
+favorite, much as VS Code has among code editors. In the meantime, a model can be
+deprecated, repriced, or quietly degraded, and a harness can change direction or
 disappear altogether. So I've been careful to keep as much of my work as
-possible portable between them. I can take my skills, document templates and
+possible portable between them. I can take my skills, document templates, and
 technical standards with me when I change tools. Even my `CLAUDE.md` files are
 typically one-liners importing the contents of the corresponding `AGENTS.md`
 files.
@@ -516,7 +512,7 @@ keys like this on a commercial project.
 I've written {link-pi-extensions}[a few extensions to Pi]. One, `role-switcher`,
 allows me to change Pi's job description by picking a role from a menu. Each
 role is defined in a Markdown file containing a system prompt and, optionally,
-the model to use, how much thinking to do and which tools are available to it.
+the model to use, how much thinking to do, and which tools are available to it.
 
 Two more extensions, `tool-gate` and `command-gate`, prompt me for permission
 before allowing Pi to do things like modify a file or read a file that looks
@@ -534,13 +530,13 @@ from the computer.
 
 === Away from the keyboard
 
-For genuinely xref:garden::away-from-keyboard.adoc[away-from-keyboard] work I've
+For genuinely xref:garden::away-from-keyboard.adoc[away-from-keyboard] work, I've
 been developing a separate harness around Pi, which I've called
 {link-genie}[Genie].
 
 One of the design considerations for Genie was Simon Willison's
 {link-willison}[lethal trifecta]. Give an agent access to private data, expose
-it to untrusted content and give it the means to communicate with the outside
+it to untrusted content, and give it the means to communicate with the outside
 world, and you have all the ingredients for a rather nasty data leak. The
 instructions to send your private data to a third party might be embedded in the
 very web page you've asked the agent to summarize. This is an example of
@@ -550,7 +546,7 @@ I don't think it's possible to rule out prompt injection altogether. But
 xref:garden::lethal-trifecta.adoc[break the trifecta], by removing any one of
 the three ingredients, and this particular attack no longer works.
 
-In Genie I've taken away the agent's ability to browse the web and run arbitrary
+In Genie, I've taken away the agent's ability to browse the web and run arbitrary
 commands. When I'm at the keyboard, I am the control. When I'm not, the agent
 gets no route to the outside world.
 
@@ -559,10 +555,10 @@ image::diagrams/genie-architecture.svg[opts=inline]
 Pi runs in a container with all its built-in tools disabled. The container has
 no network route to the outside world. Even DNS lookups fail. The agent runs as
 an unprivileged user, with every Linux capability dropped, a read-only root
-filesystem and limits on memory and processes. There's no Git, `curl`, `wget` or
+filesystem, and limits on memory and processes. There's no Git, `curl`, `wget`, or
 `ssh` in the image for it to fall back on.
 
-To so much as read a file the agent has to make a request via the
+To so much as read a file, the agent has to make a request via the
 xref:garden::model-context-protocol.adoc[Model Context Protocol] (MCP) to a
 filesystem server running in another container. The server restricts access to a
 single project directory. The intervening gateway controls which tools are
@@ -581,37 +577,37 @@ What Genie doesn't do is ask for my approval. The agent modifies files without
 prompting me. A prompt with nobody there to answer it is theater, not a control.
 The audit trail has to stand in for my attention.
 
-From my point of view Genie is just another command-line program. I pass it a
+From my point of view, Genie is just another command-line program. I pass it a
 prompt and it writes its response to standard output. So I can incorporate it
 into ordinary shell scripts. It confines the agent to the current project
 directory, and it flatly refuses to run on `/` or on my home directory.
 
 There's a fairly obvious drawback to all this. Having gone to great lengths to
-enable my agents to verify their own work I've now gone to equally great lengths
+enable my agents to verify their own work, I've now gone to equally great lengths
 to prevent them from running my tests!
 
-For the time being Genie is limited to jobs involving reading and editing files.
+For the time being, Genie is limited to jobs involving reading and editing files.
 Any builds and tests have to be run separately. It's very much a work in
 progress.
 
 I'd like eventually to route more of my model traffic through the proxy. This
 would give me one place to manage spending limits, restrict the use of
 third-party services to providers offering zero data retention, screen requests
-for known prompt injection patterns and redact personal information. At present
+for known prompt injection patterns, and redact personal information. At present,
 only Genie uses the proxy. Claude Code talks directly to its provider.
 
 === Experiments
 
 I've dabbled in xref:garden::loop-engineering.adoc[loop engineering], too. I
 built a little workflow engine for running sequences of agent tasks interspersed
-with conventional automation, all configured in YAML. In such an arrangement I
+with conventional automation, all configured in YAML. In such an arrangement, I
 could quite happily automate the committing of changes to version control. A
 script would do it at a predetermined point in the workflow.
 
 I shelved this project when I realized I didn't actually have a use for it!
 
 I've also successfully experimented with dispatching jobs to a self-hosted
-GitHub Actions runner on my workstation, running an agent in a container and
+GitHub Actions runner on my workstation, running an agent in a container, and
 returning the results as a workflow artifact. I expect to revisit this
 arrangement for a commercial project I'm working on.
 
@@ -622,7 +618,7 @@ Am I any more productive as a consequence of all this?
 Well, I've certainly produced an awful lot of software to help me produce
 software!
 
-In the context of commercial software delivery I think we're in danger of
+In the context of commercial software delivery, I think we're in danger of
 measuring the productivity gains from AI at entirely the wrong point in the
 process.
 
@@ -631,12 +627,12 @@ elapses between somebody identifying a desirable change to the application and
 the change being made available to its users? Of this time, how much is spent
 writing program code? How much is spent waiting for the next backlog refinement
 session, a code review, the next round of regression testing, approval from the
-change advisory board or the next release window?
+change advisory board, or the next release window?
 
 Most of us still work under Scrum-like processes that are, in truth, incremental
 waterfall. Code that appears in an instant has to wait its turn like any other.
 
-If I can produce code ten times quicker than my colleagues can review it, the
+If I can produce code ten times faster than my colleagues can review it, the
 most conspicuous measure of my increased productivity will be the length of the
 queue of pull requests awaiting their attention.
 
@@ -650,11 +646,11 @@ When did you last do a threat modeling exercise? How confident are you that the
 architectural diagrams you use to onboard new recruits bear any resemblance to
 the system you have running in production?
 
-These are all things we've known how to do for donkey's years. In my experience
+These are all things we've known how to do for donkey's years. In my experience,
 they're done infrequently, if at all. Getting all the right people together to
 do a thorough job of any one of them is an expensive business.
 
-Until recently the only quality checks we could automate were those we could
+Until recently, the only quality checks we could automate were those we could
 reduce to a set of rules: static analysis, type checking, schema validation,
 automated tests. I wouldn't be without any of them. But they can only answer
 questions that somebody has already worked out how to express as a rule.
@@ -663,9 +659,9 @@ Does this abstraction earn its keep? Is this the third time we've solved the
 same problem, slightly differently, in three different places? Does this
 specification describe what the customer actually needs?
 
-To answer questions like these somebody has to read the thing and form an
-opinion. Until now that somebody had to be a person, which made these checks
-expensive, so we rationed them. When a deadline loomed they were the first thing
+To answer questions like these, somebody has to read the thing and form an
+opinion. Until now, that somebody had to be a person, which made these checks
+expensive, so we rationed them. When a deadline loomed, they were the first thing
 to be cut.
 
 Now consider a relatively modest change to an application. A developer has added
@@ -697,14 +693,14 @@ ought to be doing that I can now give to an agent:
 
 * Catch the design documentation drifting away from the system as built.
 
-* Interrogate requirements for ambiguity, unstated assumptions and missing
-  acceptance criteria, before any code is written.
+* Interrogate requirements for ambiguity, unstated assumptions, and missing
+  acceptance criteria before any code is written.
 
 * Propose alternative architectures, with the trade-offs made explicit.
 
 * Break a design down into small, incremental units of delivery.
 
-* Audit a codebase for shallow abstractions, tangled dependencies and repeated
+* Audit a codebase for shallow abstractions, tangled dependencies, and repeated
   patterns.
 
 * Triage incoming issues, reproducing the reported defects ahead of human
@@ -718,7 +714,7 @@ them.
 
 Somebody still has to decide which of the findings matter. Language models are
 conspicuously bad at this. They don't know how the system came to be the way it
-is, how much change the organization can absorb or which risks are worth
+is, how much change the organization can absorb, or which risks are worth
 carrying. Making these decisions strikes me as a far better use of an
 experienced engineer than reading a diff line by line.
 
@@ -726,12 +722,12 @@ experienced engineer than reading a diff line by line.
 
 I suspect that what constitutes effective use of AI in a software product team
 has very little in common with what constitutes effective use of AI in the
-finance, HR or marketing departments of the same organization.
+finance, HR, or marketing departments of the same organization.
 
 But I imagine we'd have quite a lot in common if we compared notes on the skills
 we're finding most useful in our work. The ability to identify a problem,
 challenge an assumption, make a connection between two apparently unrelated
-things, come up with an original idea and communicate it convincingly to other
+things, come up with an original idea, and communicate it convincingly to other
 people. The ability to exercise good judgment in the absence of conclusive
 evidence.
 
@@ -740,7 +736,7 @@ skills`".
 
 Critical thinking has gone from desirable to essential. It's never been easier
 to come by a plausible answer. We need to get better at asking what evidence
-there is to support it, what assumptions have been made and what might be
+there is to support it, what assumptions have been made, and what might be
 missing.
 
 And it takes a fair amount of technical expertise to know which questions to ask
@@ -751,19 +747,19 @@ how a database transaction works.
 
 I no longer need to carry all of Spring's APIs around in my head, or every one
 of AWS's services. I do need to understand why a particular architecture is
-appropriate, why an API might fail, why a database won't scale and why a
+appropriate, why an API might fail, why a database won't scale, and why a
 solution that appears to work might be insecure. I expect a good grounding in
 the fundamentals of computer science to be worth a great deal more than
 familiarity with the latest framework.
 
-Increasingly I find myself programming in structured English. Much of the effort
-goes into precisely describing the problem, exploring alternative designs and
+Increasingly, I find myself programming in structured English. Much of the effort
+goes into precisely describing the problem, exploring alternative designs, and
 specifying how I'll know when I've got a satisfactory solution.
 
 At the other end of the process, the job is shifting from writing code to
 evaluating it. Is it reliable? Is it secure? Will it scale? If I were advising
 somebody on which skills to invest in, I'd suggest computational thinking,
-critical thinking, systems thinking, problem solving, AI literacy and the
+critical thinking, systems thinking, problem solving, AI literacy, and the
 ability to judge the quality of a piece of work they didn't produce themselves.
 
 I'm gradually experimenting with removing myself from individual steps in the
