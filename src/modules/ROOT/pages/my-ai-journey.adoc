@@ -19,82 +19,81 @@ Kieran Potts, 31 December 2026
 :link-willison:      https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
 
 In 2026, AI coding xref:garden::agent.adoc[agents] turned my software
-development life cycle (SDLC) on its head. I'm still refining my AI-assisted
-ways of working, and my SDLC will surely continue to evolve throughout 2027 and
-beyond. But now I want to capture a snapshot in time, a permanent record of how
-I work at the end of 2026. I intend this to be the first in a regular — perhaps
-annual — series of snapshots of my changing approach to software development as
-this paradigm shift unfolds.
+development life cycle (SDLC) on its head. I'm still refining how I work with
+them, and my SDLC will surely continue to evolve throughout 2027 and beyond. But
+I want to capture a snapshot of how I work at the end of 2026. I intend this to
+be the first in a regular — perhaps annual — series, recording how my approach
+to software development changes as this paradigm shift unfolds.
 
 The turning point for me was the release of Claude Opus 4.5 in November 2025.
 That's when I really started to appreciate the power of this new category of
 development tool. Since then, I've spent a huge amount of time experimenting to
-see how much of my work I can delegate to AI agents, which types of task I can
-hand over, and how best to get consistently good results from the "genies".
+see how much of my work, and which types of task, I can hand over to AI agents,
+and how best to get consistently good results from the "`genies`".
 
 It's been great fun. I read a lot of posts on Reddit by software developers who
-are feeling burnt out by pressure from their employers to adopt AI tools.
-For me, working with AI agents has rekindled my love of computer programming.
+feel burnt out by pressure from their employers to adopt AI tools. But for me,
+working with AI agents has rekindled my love of computer programming.
 
-For one thing, I can get so much _more_ done. If I'm in two minds about how
-to design a bit of software, I can often afford to try out both ideas and see
-which works best. I can work at a higher level of abstraction for longer, too.
-While an agent gets on with implementing an API, for example, I can try
-writing some client code to see how the API feels to use. There's much less
-switching back and forth between design and implementation. I can get up to
-speed in unfamiliar problem domains and find my way around large codebases
-much more quickly. And it's a great way to learn a new programming language on
-the job. I'm loving getting to know Kotlin a bit better at the moment!
+For one thing, I can get so much _more_ done. If I'm in two minds about how to
+design a bit of software, I can often afford to try out both ideas and see which
+works best. I can work at a higher level of abstraction for longer, too. While
+an agent gets on with implementing an API, for example, I can try writing some
+client code to see how the API feels to use. There's much less switching back
+and forth between design and implementation. I can also get up to speed in
+unfamiliar problem domains, and find my way around large codebases, much more
+quickly. And working with an agent is a great way to learn a new programming
+language on the job. I'm loving getting to know Kotlin a bit better at the
+moment!
 
-But what's given me the most pleasure — something I hadn't anticipated at
-all — is having someone to bounce ideas off, even when I'm working on my own.
-Computer programming can be quite a lonely occupation, particularly when
-you're a contractor. It's surprising how much less lonely it feels just to
-be able to talk a problem through as I'm working on it. A rubber duck that talks
+But what's given me the most pleasure — something I hadn't anticipated at all —
+is having someone to bounce ideas off, even when I'm working on my own. Computer
+programming can be quite a lonely occupation, particularly when you're a
+contractor. It's surprising how much less lonely it feels just to be able to
+talk a problem through while I'm working on it. It's a rubber duck that talks
 back, if you like. I do better work for it, and the days fly by.
 
 == My process
 
-I decided to spend a few months over the summer redesigning my SDLC from
-scratch. I worked it all out in the course of developing a real piece of
-software, one of my own personal projects.
+I spent a few months over the summer redesigning my SDLC from scratch. I worked
+it all out while developing a real piece of software, one of my own personal
+projects.
 
-I work in small increments. The activities themselves haven't changed. For each
-increment I still go through requirements analysis, design, planning,
-construction, testing, and review, as I have done throughout my career.
+I work in small increments. For each one, I still go through requirements
+analysis, design, planning, construction, testing, and review, as I have done
+throughout my career. The activities themselves haven't changed.
 
 What's changed is who does the work, and how it gets from one activity to the
-next. I used to drift back and forth between them, carrying most of the details
-around in my head. Now I may want to employ a different agent for each, so I
-have to be much more explicit about where one ends and the next begins.
+next. I used to drift back and forth between activities, carrying most of the
+details around in my head. Now I may want to employ a different agent for each,
+so I have to be much more explicit about where one ends and the next begins.
 
-It's at the seams between these activities that I find I need to take the most
-care. Each activity takes a document of some sort as its starting point and
-produces another. The specification informs the design. The specification and
-the design together inform the plan. The coding agents work their way through the
-plan, one increment at a time. If I'm vague about what should cross the seam,
-the agent on the other side will fill in the gaps for itself.
+I find I need to take the most care at the seams between these activities. Each
+activity takes a document of some sort as its starting point and produces
+another. The specification informs the design. The specification and the design
+together inform the plan. The coding agents work their way through the plan, one
+increment at a time. If I'm vague about what should cross the seam, the agent on
+the other side will fill in the gaps for itself.
 
 == Documentation
 
-A couple of years ago, I
-xref:rfcs.adoc[made the case for keeping a log of technical decisions]. Program
-code, tests, and architectural diagrams tell you a great deal about what a
-software system does and how it works. It's much more difficult to piece
-together from these artifacts the history of how the system came to be the way
-it is.
+A couple of years ago, I xref:rfcs.adoc[made the case for keeping a log of
+technical decisions]. Program code, tests, and architectural diagrams tell you a
+great deal about what a software system does and how it works. It's much more
+difficult to piece together from these artifacts how the system came to be the
+way it is.
 
-My argument then was that, as people gradually leave a project, this knowledge
-is lost to their successors. It hadn't occurred to me at the time that I'd soon
-be onboarding new developers to my projects several times a day!
+My argument then was that this knowledge is gradually lost as people leave a
+project. It hadn't occurred to me that I'd soon be onboarding new developers to
+my projects several times a day!
 
 Every time I start a new agent session, I have much the same problem. How do I
 bring my new recruit up to speed? What does it need to know to do this
 particular piece of work? Where can it go to find out more?
 
-Much of what goes by the name of
-xref:garden::context-engineering.adoc[context engineering], in my experience,
-boils down to good documentation.
+In my experience, much of what goes by the name of
+xref:garden::context-engineering.adoc[context engineering] boils down to good
+documentation.
 
 Nearly all my code repositories now have an `AGENTS.md` file in the root
 directory. Typically, this contains a brief description of the project, a guided
@@ -104,7 +103,7 @@ refer to each.
 
 I've also been developing a collection of template Git repositories for
 maintaining other project documentation under
-xref:garden::version-control.adoc[version control].
+xref:garden::version-control.adoc[version control]:
 
 * *{link-tpl-specs}[Specs].* What the system does, in business terms.
 
@@ -121,24 +120,23 @@ xref:garden::version-control.adoc[version control].
 * *{link-tpl-risks}[Risks].* The security and privacy risks the system carries.
 
 Each type of document has its own lifecycle. A proposal to change the
-requirements, for example, moves from draft to proposed to accepted to
-released. Bundled with the templates are little agent skills for managing these
+requirements, for example, moves from draft to proposed to accepted to released.
+The templates come bundled with little agent skills for managing these
 transitions.
 
-I can branch, diff, review, and merge proposed changes to the requirements of a
-system in exactly the same way as I can changes to its program code. I get an
+I can branch, diff, review, and merge proposed changes to a system's
+requirements in exactly the same way as changes to its program code. I get an
 audit trail for free, and the means to roll back a decision I've come to regret.
 
 Separately, I maintain a {link-skills}[library of general-purpose agent skills]
 for doing the work itself — specifying, designing, planning, coding, testing,
-reviewing, etc.
+reviewing, and so on.
 
-One design decision I've made is to keep all these skills independent of one
-another. The design skill has no knowledge of the planning skill. The output
-from one is a document which I can read, comment on, amend, and, when I'm happy
-with it, supply as xref:garden::context.adoc[context] to an agent doing the
-planning. I might do the planning six weeks later, using a different model in a
-different tool.
+I've deliberately kept all these skills independent of one another. The design
+skill has no knowledge of the planning skill. Its output is a document that I
+can read, comment on, and amend. When I'm happy with it, I can supply it as
+xref:garden::context.adoc[context] to an agent doing the planning. I might do
+that six weeks later, using a different model in a different tool.
 
 Or I might decide, having read the design, to knock the whole idea on the head.
 
@@ -149,36 +147,36 @@ agents, it would be to prevent them from committing their changes to version
 control.
 
 I want the end result of an agent's work to be a dirty working tree. I can then
-review the diff at my leisure, discard some of the changes, make further changes
-of my own, and decide how best to organize what's left into a series of commits,
-each with an explanation of why I've made the change.
+review the diff at my leisure, discard some of the changes, make some more of my
+own, and decide how best to organize what's left into a series of commits, each
+with an explanation of why the change was made.
 
 I look especially carefully at changes to package manifests and lockfiles.
 Language models have a habit of inventing plausible names for packages that
 don't exist, and attackers have taken to registering packages under those very
 names. So before agreeing to take on a new dependency, I check the package's
-registry entry, its publisher, and its release history. And a lockfile diff is
-long, machine-generated, and exceedingly dull, which makes it an excellent place
-to hide a substituted package.
+registry entry, its publisher, and its release history. Lockfile diffs are long,
+machine-generated, and exceedingly dull, which makes them an excellent place to
+hide a substituted package.
 
-Everything I commit in my name, I own. I don't think I could reasonably expect
-to absolve myself of xref:garden::accountability.adoc[responsibility] for a
-production incident on the grounds that I didn't write the offending line of
-code. Imagine trying that one on a customer!
+Everything I commit in my name, I own. I can't reasonably expect to absolve
+myself of xref:garden::accountability.adoc[responsibility] for a production
+incident on the grounds that I didn't write the offending line of code. Imagine
+trying that one on a customer!
 
 For a long time, I prevented agents from staging, committing, or pushing changes
-from within my development container. I did all my commits from the host
+from within my development container, and made all my commits from the host
 machine.
 
-I ought to confess that I've relaxed this rule recently, for the convenience of
+I ought to confess that I've recently relaxed this rule, for the convenience of
 being able to use Git from within the container myself. On my personal projects,
 I now instruct agents, via `AGENTS.md`, to leave their changes unstaged and
 uncommitted unless I explicitly ask them to do otherwise.
 
 They _mostly_ do as they're told.
 
-I'm prepared to live with this arrangement on my pet projects. It's easy enough
-to undo a local commit. On a commercial project, I'd want the restriction
+I'm prepared to live with this arrangement on my pet projects, where it's easy
+enough to undo a local commit. On a commercial project, I'd want the restriction
 enforced by the environment. Instructions to an agent are really little more
 than prayers.
 
@@ -186,15 +184,15 @@ than prayers.
 
 This brings me to a more general principle: never trust an agent.
 
-I don't mean to sound cynical. It's just that an instruction in a prompt is a
-request. The model may misread it, forget it as the context window fills up, or
-reason its way around it. A permission enforced by the environment is a fact.
+I don't mean to sound cynical. It's just that an instruction in a prompt is only
+a request. The model may misread it, forget it as the context window fills up,
+or reason its way around it. A permission enforced by the environment is a fact.
 
 The same goes for whatever good behavior has been trained into the model. It's
 been learned, not hard-coded, so it holds most of the time. For a great many
-purposes, most of the time isn't good enough.
+purposes, that isn't good enough.
 
-So I don't let my agents be fully autonomous. I want them working inside
+So I don't give my agents full autonomy. I want them working inside
 xref:garden::guardrail.adoc[guardrails] built from ordinary, deterministic
 program code. The reliable part of the system is the part that _isn't_ the
 model.
@@ -207,7 +205,7 @@ so that I need to trust them less.
 I have three distinct ways of working with AI coding agents. What sets them
 apart is how closely I'm watching.
 
-For the development of substantial new features, I'm very much _at the keyboard_.
+When I'm developing a substantial new feature, I'm very much _at the keyboard_.
 I'm in almost continuous conversation with an agent, trying out ideas, reviewing
 its work as it goes along, and frequently changing my mind. I mostly use
 {link-claude-code}[Claude Code] for this, in VS Code, Zed, or a terminal.
@@ -218,14 +216,14 @@ for repeatable workflows.
 
 == In the next pane
 
-Then there are lots of little incremental improvements I can make to my
-software, each of which I can describe precisely and leave an agent to get on
-with while I do something else. I'm finding the smaller language models I can
-run on my own workstation are particularly good for this sort of work.
+Then there are all the little improvements to my software that I can describe
+precisely and leave an agent to get on with while I do something else. I'm
+finding the smaller language models I can run on my own workstation particularly
+good for this sort of work.
 
 For these jobs, I mostly use {link-pi}[Pi] in a terminal multiplexer. (I've been
-alternating between tmux, Zellij, and Herdr.) Often I'm working in the adjacent
-pane. I keep an eye on progress and always review the results.
+alternating between tmux, Zellij, and Herdr.) I'm often working in the adjacent
+pane, so I can keep an eye on progress, and I always review the results.
 
 === Local models
 
@@ -240,33 +238,33 @@ context window fills up. I've settled on a context window of 32,768 tokens for
 most of my local models. There's very little scope for offloading work to the
 CPU before the machine starts swapping.
 
-All of which is a good incentive to keep the jobs small and be selective about
-what I put in the context window!
+All this is a good incentive to keep the jobs small and be selective about what
+I put in the context window!
 
 My aim is to use the cheapest model that can reliably do a particular job. I
 make that choice for each step in the process, not for the project as a whole,
 and each of my skills has a note of the class of model I recommend for it. A
 small, well-specified job is within reach of a modest model running on my own
 machine. A large, vague one will defeat even the most capable. For the likes of
-architectural reviews and threat modeling, I find it's well worth paying for
+architectural reviews and threat modeling, I find it well worth paying for
 access to the frontier models.
 
 === Pi
 
-I tried several other harnesses, OpenCode among them, before settling on Pi
-because of the ease with which I could adapt it to my own ends.
+I tried several other harnesses, OpenCode among them, before settling on Pi,
+because it was so easy to adapt to my own ends.
 
 Pi is closer to a framework for building your own harness than to a finished
 product. Its system prompt is under 1,000 tokens, a fraction of the size of
-Claude Code's, and I can replace it entirely if I want to. There are no
-subagents, no plan mode, and no to-do list, all by design. If I want any of
-these things, I can install a third-party package or ask a capable model to
-write me an extension.
+Claude Code's, and I can replace it entirely if I want to. By design, there are
+no subagents, no plan mode, and no to-do list. If I want any of these things, I
+can install a third-party package or ask a capable model to write me an
+extension.
 
 Nor does Pi have any security controls out of the box. This, too, is deliberate.
-Most harnesses ask you to approve each action. Before long, you're pressing
-"`accept`" without reading the question. Pi's philosophy is that you should be
-protecting your system by running the agent in a container.
+Most harnesses ask you to approve each action, and before long you're pressing
+"`accept`" without reading the question. Pi's philosophy is that you should
+protect your system by running the agent in a container.
 
 I've written {link-pi-extensions}[a few extensions to Pi]. One, `role-switcher`,
 allows me to change Pi's job description, along with the model and tools it
@@ -276,12 +274,12 @@ Two more extensions, `tool-gate` and `command-gate`, prompt me for permission
 before allowing Pi to do things like modify a file, run an unfamiliar command,
 or read a file that looks like it might contain secrets. If nobody answers, they
 take that as a no. Read-only commands run without troubling me, so I'm asked
-less often and I'm more likely to read the question.
+less often and I'm more likely to read the question when it comes.
 
 But neither is a security boundary. They run in the same process as the agent.
 The real boundary is the devcontainer, which I'll come to later. The extensions
-are useful to me when I'm sitting in front of the computer. They're of precious
-little use when I'm away from the computer.
+are useful when I'm sitting in front of the computer, and of precious little use
+when I'm not.
 
 == Away from the keyboard
 
@@ -314,9 +312,9 @@ Git, `curl`, `wget`, or `ssh` in the image for the agent to fall back on.
 To so much as read a file, the agent has to make a request via the
 xref:garden::model-context-protocol.adoc[Model Context Protocol] (MCP) to a
 filesystem server running in another container, which restricts access to a
-single project directory. The intervening gateway has access to the host's
-Docker socket to start the server, so there's still a highly privileged
-component in this arrangement.
+single project directory. The gateway between the two has access to the host's
+Docker socket, which it needs to start the server, so there's still a highly
+privileged component in this arrangement.
 
 Requests to language models go via a LiteLLM proxy on the host. This is where I
 keep the API keys, so they never enter the agent's container. It's also the one
@@ -327,11 +325,11 @@ Two further Pi extensions screen for potential secrets and keep a record of the
 agent's activities.
 
 What Genie doesn't do is ask for my approval. The agent modifies files without
-prompting me. A prompt with nobody there to answer it is theater, not a control.
-The audit trail has to stand in for my attention.
+prompting me, because a prompt with nobody there to answer it is theater, not a
+control. The audit trail has to stand in for my attention.
 
 From my point of view, Genie is just another command-line program. I pass it a
-prompt and it writes its response to standard output. So I can incorporate it
+prompt and it writes its response to standard output, so I can incorporate it
 into ordinary shell scripts. It confines the agent to the current project
 directory, and it flatly refuses to run on `/` or on my home directory.
 
@@ -339,15 +337,15 @@ There's a fairly obvious drawback to all this. Ordinarily, I go to great lengths
 to enable my agents to verify their own work. Here, I've gone to equally great
 lengths to prevent them from running my tests!
 
-For the time being, Genie is limited to jobs involving reading and editing files.
-Any builds and tests have to be run separately. It's very much a work in
-progress.
+For the time being, Genie is limited to jobs that involve only reading and
+editing files. Any builds and tests have to be run separately. It's very much a
+work in progress.
 
-I'd like eventually to route more of my model traffic through the proxy. This
+Eventually, I'd like to route more of my model traffic through the proxy. This
 would give me one place to manage spending limits, restrict the use of
 third-party services to providers offering zero data retention, screen requests
-for known prompt injection patterns, and redact personal information. At present,
-only Genie uses the proxy. Claude Code talks directly to its provider.
+for known prompt injection patterns, and redact personal information. At
+present, only Genie uses the proxy. Claude Code talks directly to its provider.
 
 == What they have in common
 
@@ -357,7 +355,7 @@ I've reorganized my entire personal workspace around Git worktrees. For each
 project, I have a bare clone of the repository and, alongside it, a separate
 working tree for each branch I have checked out. So I can give an agent a
 working copy of a project all to itself and carry on working on the same project
-myself, without us tripping over one another's feet.
+myself, without us tripping over each other.
 
 === Devcontainer
 
@@ -375,10 +373,10 @@ control.
 
 One compromise I've made to accommodate my use of Git is that my SSH directory
 is mounted read-only in the container. Of course, a private key is every bit as
-useful to someone who's got read-only access to it! I use a dedicated key for
-GitHub and GitLab, but anything else in that directory is exposed, too. My GPG
-signing key stays on the host, though the container can ask the host to sign
-things with it. I wouldn't mount my SSH keys like this on a commercial project.
+useful to someone with read-only access to it! I use a dedicated key for GitHub
+and GitLab, but anything else in that directory is exposed, too. My GPG signing
+key stays on the host, though the container can ask the host to sign things with
+it. I wouldn't mount my SSH keys like this on a commercial project.
 
 === Portability
 
@@ -390,17 +388,17 @@ document templates, and technical standards with me when I change tools. Even my
 `CLAUDE.md` files are typically one-liners importing the contents of the
 corresponding `AGENTS.md` files.
 
-Claude Code is the exception I've made to this rule, since it ties me to one
-vendor's models. I can live with that because nearly everything I've built
-around it would carry over to another harness.
+Claude Code is the exception to this rule, since it ties me to one vendor's
+models. I can live with that because nearly everything I've built around it
+would carry over to another harness.
 
 == Experiments
 
 I've dabbled in xref:garden::loop-engineering.adoc[loop engineering], too. I
 built a little workflow engine for running sequences of agent tasks interspersed
-with conventional automation, all configured in YAML. In such an arrangement, I
-could happily automate the committing of changes to version control. A script
-would do it at a predetermined point in the workflow.
+with conventional automation, all configured in YAML. In an arrangement like
+that, I could happily automate commits to version control, because a script
+would make them at a predetermined point in the workflow.
 
 I shelved this project when I realized I didn't actually have a use for it!
 
@@ -412,21 +410,19 @@ arrangement for a commercial project I'm working on.
 == What's next
 
 I'm gradually experimenting with removing myself from individual steps in the
-process, putting myself back in again whenever the quality of the work
-deteriorates.
+process, putting myself back in whenever the quality of the work deteriorates.
 
 I've made a start on a suite of xref:garden::ai-eval.adoc[evals] for my
 collection of skills, beginning with the one that writes my commit messages.
-Next on my to-do list is to extend it to the rest. I'd like to be able to find
-out how well a new model performs on a representative sample of _my_ work.
+Next on my to-do list is to extend it to the rest, so that I can find out how
+well a new model performs on a representative sample of _my_ work.
 
-I've written up my current recommendations in
-xref:standards::061.adoc[TS-61, AI tools]. I expect to be making frequent
-revisions to this document for some time yet.
+I've written up my current recommendations in xref:standards::061.adoc[TS-61, AI
+tools]. I expect to be revising it frequently for some time yet.
 
 Last year, xref:php-is-30.adoc[on the occasion of PHP's 30th birthday], I
 reminisced about the elation I felt at getting one of my first PHP scripts to
-work, some time around 1996/1997. I think it was a visitor counter for a
+work, some time around 1996 or 1997. I think it was a visitor counter for a
 website.
 
 Nearly 30 years on, I'm getting much the same kick out of making little computer
