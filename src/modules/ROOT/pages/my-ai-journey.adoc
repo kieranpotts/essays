@@ -15,12 +15,6 @@ Kieran Potts, 31 December 2026
 :link-pi:            https://pi.dev/
 :link-pi-extensions: https://github.com/kieranpotts/pi
 :link-skills:        https://github.com/kieranpotts/skills
-:link-tpl-audits:    https://github.com/kieranpotts/audits
-:link-tpl-design:    https://github.com/kieranpotts/design
-:link-tpl-plans:     https://github.com/kieranpotts/plans
-:link-tpl-rfc:       https://github.com/kieranpotts/rfc
-:link-tpl-risks:     https://github.com/kieranpotts/risks
-:link-tpl-specs:     https://github.com/kieranpotts/specs
 :link-willison:      https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
 
 In 2026, AI coding xref:garden::agent.adoc[agents] turned my software
@@ -72,23 +66,30 @@ I spent a few months over the summer redesigning my SDLC from scratch. I worked
 it all out while developing a real piece of software, one of my own personal
 projects.
 
-I still work in small increments. For each one, I still go through a full cycle
-of requirements specification, design, delivery planning, and then small loops
-of incremental construction, testing, and review.
+I still work in small increments. And for each one I still go through a full
+cycle of requirements specification, design, delivery planning, and then small
+loops of incremental construction, testing, review, and integration.
 
-When I did all this myself, I could flit back and forth between the SDLC phases,
-without giving much thought to where one ended and the next began. I had most of
-the details in my head. Now, if I want one agent to work on the design and
-another to plan how to deliver it, I have to work out exactly what the second
-agent needs from the first one. My focus is increasingly on what artifacts get
-communicated between agents at the seams between the SDLC phases.
+When I did all this myself, I could flit back and forth between design and
+coding without giving much thought to where one ended and the other began. If
+I'd ruled out a particular approach an hour earlier, say, I could generally
+remember why. It might never occur to me to write it down.
 
-I've designed my agentic workflow such that one agent, running one skill that
-serves as a single-shot prompt, performs a single discrete step in a fresh
-session — no context flowing over from the last one. Each agent reads some
-artifacts from disk, and writes something back to disk. The specification
-informs the design. The specification and the design together inform the plan.
-The coding agents work their way through the plan, one increment at a time.
+These days I start a fresh agent session for each job. I use a single skill as
+a one-shot prompt. The agent reads what it needs from disk, does the job, and
+writes the result back to disk. That's the end of the session.
+
+The agent that draws up the delivery plan, for example, has the requirements
+specification and the design to go on. But what if the order in which we roll
+out the changes was the very reason for choosing one design over another? I'd
+better make sure we've said as much in the design document.
+
+image::diagrams/agent-workflow.svg[opts=inline]
+
+Sometimes I'm quite glad the next agent knows so little about what went on in
+the previous session. I rather like the idea of an agent coming to a code
+review fresh, having missed all the arguments in favor of writing the code
+that way in the first place.
 
 == Documentation
 
@@ -120,19 +121,19 @@ I've also been developing a collection of template Git repositories for
 maintaining other project documentation under
 xref:garden::version-control.adoc[version control]:
 
-* *{link-tpl-specs}[Specs].* What the system does, in business terms.
+// * *{link-tpl-specs}[Specs].* What the system does, in business terms.
 
-* *{link-tpl-rfc}[RFCs].* How significant technical decisions were made, and
-  why.
+// * *{link-tpl-rfc}[RFCs].* How significant technical decisions were made, and
+//   why.
 
-* *{link-tpl-design}[Design docs].* What the system looks like in production.
+// * *{link-tpl-design}[Design docs].* What the system looks like in production.
 
-* *{link-tpl-plans}[Plans].* When, and in what order, the work gets done.
+// * *{link-tpl-plans}[Plans].* When, and in what order, the work gets done.
 
-* *{link-tpl-audits}[Audits].* Point-in-time evaluations of the as-built
-  architecture.
+// * *{link-tpl-audits}[Audits].* Point-in-time evaluations of the as-built
+//   architecture.
 
-* *{link-tpl-risks}[Risks].* The security and privacy risks the system carries.
+// * *{link-tpl-risks}[Risks].* The security and privacy risks the system carries.
 
 Each type of document has its own lifecycle. A proposal to change the
 requirements, for example, moves from draft to proposed to accepted to released.
@@ -178,6 +179,12 @@ Everything I commit in my name, I own. I can't reasonably expect to absolve
 myself of xref:garden::accountability.adoc[responsibility] for a production
 incident on the grounds that I didn't write the offending line of code. Imagine
 trying that one on a customer!
+
+There seems to be a growing tendency in our industry to use AI for absolutely
+everything. If I can automate a task with an ordinary shell script, I will. I
+rarely ask an agent to create a branch, merge one, or commit changes to version
+control. I can do these things myself, and if I find myself doing them often
+enough, I'll write a little script to do them for me.
 
 For a long time, I prevented agents from staging, committing, or pushing changes
 from within my development container, and made all my commits from the host

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="416" viewBox="0 0 400 416" role="img" aria-labelledby="workflow-title workflow-desc">
+    <title id="workflow-title">How work passes from one agent session to the next</title>
+    <desc id="workflow-desc">The specification feeds into both design and planning. The design also feeds into planning. For each increment in the plan, an agent writes code and tests, the tests run, and another agent reviews the changes.</desc>
+    <defs>
+        <marker id="workflow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 8 4 0 8Z" fill="currentColor"/>
+        </marker>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <g marker-end="url(#workflow-arrow)">
+            <path d="M119 44V81"/>
+            <path d="M119 124V161"/>
+            <path d="M119 204V241"/>
+            <path d="M119 284V321"/>
+            <path d="M119 364V377"/>
+            <path d="M119 64H16V184H44"/>
+            <path d="M192 396H376V264H194"/>
+        </g>
+        <g fill="currentColor" fill-opacity=".06">
+            <rect x="46" y="4" width="146" height="40" rx="6"/>
+            <rect x="46" y="84" width="146" height="40" rx="6"/>
+            <rect x="46" y="164" width="146" height="40" rx="6"/>
+            <rect x="46" y="244" width="146" height="40" rx="6"/>
+            <rect x="46" y="324" width="146" height="40" rx="6" stroke-dasharray="5 4" fill="none"/>
+            <rect x="46" y="380" width="146" height="32" rx="6"/>
+        </g>
+    </g>
+    <g fill="currentColor" font-family="inherit" font-size="17">
+        <g text-anchor="middle" font-weight="bold">
+            <text x="119" y="30">Specify</text>
+            <text x="119" y="110">Design</text>
+            <text x="119" y="190">Plan</text>
+            <text x="119" y="270">Code</text>
+            <text x="119" y="350" font-weight="normal">Run tests</text>
+            <text x="119" y="402">Review</text>
+        </g>
+        <text x="134" y="70">Requirements specification</text>
+        <text x="134" y="150">Design document</text>
+        <text x="134" y="230">Delivery plan</text>
+        <text x="134" y="310">Code and tests</text>
+        <text x="284" y="359" text-anchor="middle">Next increment</text>
+    </g>
+</svg>
