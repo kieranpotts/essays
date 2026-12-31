@@ -70,27 +70,117 @@ I still work on one small change at a time. And for each one I still go through
 a full cycle of requirements specification, design, delivery planning, and then
 small loops of incremental construction, testing, review, and integration.
 
+What's changed is who does the work. I don't ask one agent to see a change
+through from start to finish. Instead, I employ a succession of specialists. One
+writes the specification, another weighs up the design options, and a third
+breaks the chosen design down into a delivery plan. Then, for each increment in
+the plan, one agent writes the code and its tests, and another reviews them.
+
+image::diagrams/agent-workflow.svg[opts=inline]
+
+=== One agent, one job
+
+There's nothing special about the agents themselves. Underneath, it may well be
+the same general-purpose model every time. What makes an agent a specialist is
+the xref:garden::agent-skills.adoc[skill] I give it, which is a few pages of
+instructions for doing one particular job.
+
+I have 27 of these skills so far. Some cover the main steps in the cycle. Others
+are for jobs that crop up from time to time, such as diagnosing a bug, running a
+threat modeling workshop, or writing a bit of throwaway code to settle a design
+question.
+
+I don't bother telling an agent that it's a skeptical staff engineer. The
+evidence that this sort of thing helps is pretty thin. I'd rather spell out what
+the job involves, what the agent should have produced by the end of it, and
+where to stop.
+
+The design agent, for example, isn't allowed to break the work down into tasks.
+The planning agent mustn't make architectural decisions. The coding agent
+implements one step of the plan, and if it comes across an unrelated bug along
+the way, it's supposed to report it and leave it alone.
+
+Most of my agents are told not to ask me questions, either. If the specification
+is missing something that the design depends on, I want the design agent to down
+tools and tell me, not make something up and press on. A few skills are
+deliberately interactive. One interviews me about what I want to build, and
+another picks holes in a draft design, one question at a time.
+
+Not every step needs an agent. The skills are for work that calls for some
+judgment. Running the tests and integrating the changes are jobs for a script.
+
+=== A clean slate
+
+For most jobs, I start a fresh agent session. I use a single skill as a one-shot
+prompt. The agent reads what it needs from disk, does the job, and writes the
+result back to disk. That's the end of the session.
+
+The main reason for working this way is to keep control of what's in the
+xref:garden::context-window.adoc[context window]. A language model doesn't
+remember anything from one turn to the next. The harness has to keep sending it
+the conversation so far, including the files it's read, the output of the
+commands it's run, and all the ideas we tried and gave up on.
+
+The longer this goes on, the harder it is for the model to pick out the bits
+that matter. This is known as xref:garden::context-rot.adoc[context rot], and
+it's easily mistaken for disobedience. The agent forgets a constraint I gave it
+an hour ago, or goes back to an approach we'd already ruled out. Eventually, the
+harness has to xref:garden::context-compaction.adoc[summarize the conversation]
+to make room for more of it, and an important detail may be lost in the process.
+
+An agent with only one job to do is much less likely to get into this state. By
+the time the coding agent gets to work, all the arguments about requirements and
+design are over. It has one small step to implement, and very little in its
+context to distract it.
+
+It can work out cheaper, too. Each new agent has to read some of the same
+documents again, but it isn't dragging the entire history of the change behind
+it on every turn.
+
+=== Crossing the seams
+
+The catch, of course, is that the next agent knows only what's been written
+down.
+
 When I did all this myself, I could flit back and forth between design and
 coding without giving much thought to where one ended and the other began. If
 I'd ruled out a particular approach an hour earlier, say, I could generally
 remember why. It might never occur to me to write it down.
 
-These days, for most jobs, I start a fresh agent session. I use a single skill
-as a one-shot prompt. The agent reads what it needs from disk, does the job, and
-writes the result back to disk. That's the end of the session.
+Now I have to think about what each agent needs from the ones that went before
+it. The specification has to state the requirements as acceptance criteria that
+can be tested. The decision record has to explain which design we chose, what
+the alternatives were, and why we rejected them. Each step in the delivery plan
+has to come with a test to run, or something else to check, so the coding agent
+can tell whether it's finished.
 
-The agent that draws up the delivery plan, for example, has the requirements
-specification and the design to go on. But what if the order in which we roll
-out the changes was the very reason for choosing one design over another? I'd
-better make sure we've said as much in the decision record, and that the
-planning agent knows to read it.
+It's easy to miss something. The agent that draws up the delivery plan has the
+requirements specification and the design to go on. But what if the order in
+which we roll out the changes was the very reason for choosing one design over
+another? I'd better make sure we've said as much in the decision record, and
+that the planning agent knows to read it.
 
-image::diagrams/agent-workflow.svg[opts=inline]
+These seams are also where I get to step in. I can read a specification and put
+it right before a design, a plan, and a load of code have been built on top of
+it. And if an agent makes a hash of a job, I can throw away its work and run
+that one step again from the same inputs.
+
+=== A fresh pair of eyes
 
 Sometimes I'm quite glad the next agent knows so little about what went on in
-the previous session. I rather like the idea of an agent coming to a code
-review fresh. It can read the decisions we wrote down, but it's missed all the
-chat that talked us into writing the code that way in the first place.
+the previous session.
+
+An agent that's just written some code still has in its context all the reasons
+for writing it that way. Ask it to review its own work, and it's liable to
+defend the decisions it's already made.
+
+So I rather like the idea of an agent coming to a code review fresh. It can read
+the decisions we wrote down, but it's missed all the chat that talked us into
+writing the code that way in the first place. I have it find out what the change
+is supposed to do before it looks at the code. Then it checks the code against
+the specification and my technical standards. It isn't allowed to fix anything
+it finds, because once a reviewer starts editing the code, it's no longer
+independent.
 
 == Documentation
 
