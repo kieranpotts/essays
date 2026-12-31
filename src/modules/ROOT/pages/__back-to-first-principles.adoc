@@ -1,0 +1,416 @@
+= Back to first principles
+Kieran Potts
+:description: To get the most out of AI coding agents, we need to double down \
+  on good old-fashioned software engineering practices.
+:docinfo: shared
+:nofooter:
+
+:link-bockeler: https://martinfowler.com/articles/harness-engineering.html
+:link-dora:     https://dora.dev/
+
+// TODO: Before publishing, add a date to the author line and list on index.adoc.
+
+Over the past 12 months, the methods and tools I use to produce software have
+changed almost completely.
+
+Program code has never been cheaper to produce, and I've never had less reason
+to take it on trust. When an AI coding xref:garden::agent.adoc[agent] writes a
+program for me, there's a good chance that mine will be the first pair of eyes
+ever to have looked at any of the code.
+
+It's tempting to conclude that the old rules no longer apply. Why fuss over the
+design of a program if you can throw it away and generate another one?
+
+I've come to the opposite conclusion. For all the upheaval, the core principles
+of software engineering still hold true. The better these tools get at writing
+code, the more the rest of software engineering matters.
+
+I've written separately about xref:my-ai-journey.adoc[the tools I use and how
+I've set them up]. The tools will change. I expect the principles to last rather
+longer.
+
+== A team of programmers
+
+Over the summer, I redesigned my software development life cycle (SDLC) from
+scratch.
+
+Up until then I'd been making little adjustments to the way I worked as I found
+more things for the agents to do. But it struck me that even when I was working
+on my own, I now had a whole team of programmers at my disposal. Had I known
+that from the outset, would I ever have organized my work the way I did?
+
+My starting assumption was that, to get the most out of my new team, I'd
+need to double down on good old-fashioned software engineering practices.
+
+In particular, I'd want lots and lots of feedback on the quality of the
+software as it evolved. How soon after introducing a bug could one of my
+programmers find out about it? And how much more code might it have written in
+the meantime?
+
+So far, my assumption has held good. The practices we spent decades devising to
+compensate for the limitations of human programmers work remarkably well for AI
+programmers, too. At the rate my new recruits turn out code, any corners we cut
+soon catch up with us. I'd argue that almost everything we learned from Extreme
+Programming, Continuous Delivery, and lean software development matters _more_
+now.
+
+And curiously enough, just when I can least afford to skimp on documentation,
+automated testing, and refactoring, all three have become considerably cheaper.
+I can even afford to build two prototypes to settle a difference of opinion
+with myself!
+
+== Small steps
+
+I'm even less inclined than I used to be to review a massive changeset. In the
+time it takes me to review one, my team could have produced several more!
+
+So the amount of work I have on the go at any one time is largely determined by
+how quickly I can review it. I want each increment small enough to understand,
+review, test, and, if needs be, undo independently of the others. And the
+smaller the increments, the more frequently we can integrate our work and the
+less opportunity there is for our respective versions of the software to
+diverge.
+
+How small an increment? Well, suppose I'm adding a means of exporting customer
+data from a business application. I might write a test to check that a customer
+with a comma in their name survives the trip into a CSV file and back out again.
+If the test fails, getting it to pass might be quite enough for one sitting.
+
+By writing the test first I've given the agent an unambiguous acceptance
+criterion. Anyone can run the test to see if the job's done. And by dividing
+the work between us we stand a better chance of spotting a mistaken assumption
+that might otherwise have found its way into both the program and the test.
+
+How soon can the agent run that test? Starting from a clean checkout, I'd like
+my new recruit to be able to reproduce my development environment, build the
+software, and run the entire test suite with a single command, without any help
+from me. I'll automate pretty much anything we do repeatedly, from formatting
+and linting the code to deploying the software.
+
+== Fewer ways to go wrong
+
+Tests are good at catching mistakes. Better still is to make a mistake
+impossible in the first place. It's surprising how many bugs you can rule out
+altogether with a little thought given to your data types, schemas, and database
+constraints.
+
+I want the contract for each interface spelled out, too. What must be true
+before I call a function? What does it guarantee on its return? What must hold
+true throughout?
+
+Of course, a program that passes all its tests might still misbehave in
+production. I want to be able to trace the progress of a request through the
+running software and see where it went wrong. And once we've fixed the bug
+there's the small matter of working out how it escaped our attention in the
+first place. What regression test, automated check, or amendment to our
+instructions would have caught it?
+
+With any luck my programmer will need to know very little about the rest of the
+software to fix a bug in the export. That's as good an argument as any for high
+xref:garden::cohesion.adoc[cohesion] and low
+xref:garden::coupling.adoc[coupling]. I'm ruthless about standardizing project
+layouts, naming conventions, and design patterns, too. Once you've found your
+way around one bit of the codebase, you ought to be able to find your way around
+the rest.
+
+Keeping things simple takes some doing. It's quite extraordinary how quickly an
+agent can complicate the simplest of programs. I have to refactor pretty much
+continuously just to pay off the technical debt as fast as we accumulate it.
+
+== Writing things down
+
+Anything that goes without saying among the regulars on a project needs writing
+down for the benefit of the next recruit. That includes why we settled on a
+particular design, what else we considered, what we tried and subsequently
+abandoned, and why. Having gone to the trouble of building two prototypes of an
+API, for example, I'd be a bit miffed if the first thing my next recruit did was
+to suggest we try the other one again!
+
+And I want the whole lot under version control. The requirements,
+specifications, designs, plans, prompts, configuration files, development
+tools, instructions for setting up a development environment, scripts for
+deploying the software. Everything.
+
+The work in progress gets written down, too. For each little increment I go
+through much the same process of requirements analysis, design, planning, construction,
+testing, and review as I have done throughout my career. Each activity takes a
+document of some sort as its starting point and produces another. If I'm vague
+about what one agent should hand over to the next, the next will fill in the
+gaps for itself.
+
+== Agile waterfall
+
+This probably sounds very much like the
+xref:garden::waterfall-model.adoc[waterfall model] of software development.
+
+Indeed, I think there's a very real danger of a resurgence in popularity of
+waterfall, under the guise of
+xref:garden::spec-driven-development.adoc[spec-driven development]. Write a
+detailed specification of the whole product up front. Feed it to a coding agent.
+Out pops the finished product. If you don't like the result, tweak the
+specification and have another go.
+
+Some would go so far as to say that you should never debug the code, only
+fine-tune the specification. To my mind, that's just
+xref:garden::vibe-coding.adoc[vibe coding] by another name.
+
+I subscribe to the idea that the specification, and not the code, should be the
+xref:garden::single-source-of-truth.adoc[source of truth] for the intended
+behavior of a software system. When I want the system to behave differently, I
+start by changing the specification. The code is derived from it. And I'm quite
+happy to do a fair amount of design up front. Where I part company with some
+proponents of spec-driven development is in what happens subsequently.
+
+Let's go back to my export. What was the requirement? That users be able to
+download customer data as a CSV file? Or that the accounts team be able to
+reconcile this month's invoices without retyping anything?
+
+If the latter, a much better test would be to put the file in front of the
+accounts team and see how they get on. And now that I come to think of it, do
+they need a file at all? What if they need the same data every month? What if a
+customer has changed their name since the invoice was issued?
+
+It's in the course of designing, building, and, above all, _using_ software that
+we discover much of what we require of it. As
+xref:mythical-man-month-50.adoc[Fred Brooks observed], deciding precisely what
+to build is the hardest part of the job.
+
+I'd quite like to get the first version of the export out to the accounts team
+while I'm still deliberating over what to do about the second.
+
+== Managing the team
+
+I'm finding that working with a team of agents has a surprising amount in common
+with managing a team of people.
+
+I have a product manager, a software architect, any number of programmers and
+software testers, a code reviewer, a security analyst, and, for good measure, a
+technical proofreader. Some are little more than glorified
+xref:garden::rubber-ducking.adoc[rubber ducks]. Others I can leave to get on
+with their work, with varying degrees of supervision. Each has its own
+personality. All are equally overconfident in their abilities.
+
+There are two jobs I don't delegate, though.
+
+The first is finding out what the problem is. Agents can help around the edges,
+by checking that the software uses the same terminology as the business, for
+example. But there's no substitute for going and talking to the people who are
+going to use the software, and the understanding needs to end up in my head.
+
+The second is choosing the design. I like to have an agent talk me through the
+pros and cons of several quite different solutions. Then I choose. I reserve the
+right to exercise my own, possibly quite idiosyncratic, taste in software
+design.
+
+For everything else, it pays to be very clear about whose responsibility it is
+to do what. I give each agent a fairly narrow remit and only the tools it needs
+to do its job. I don't particularly want my code reviewer making changes to the
+code under review. An agent with a narrow remit has less scope to wander off,
+too, and in my experience, it's less inclined to make things up.
+
+There's another very good reason for separating out the roles of programmer and
+reviewer. Ask an agent to review a piece of code it's just written and, in my
+experience, it's highly likely to give itself a glowing review. All the
+reasoning by which it arrived at this particular implementation is still there
+in its context window.
+
+So I start a fresh session for the review, preferably with a different model. I
+supply the reviewer with the changeset, the specification, and the standards
+against which I want the work evaluated. And I'm careful how I phrase the
+question.
+
+"`Does this look right to you?`"
+
+Try getting a straight answer to that question from an inveterate sycophant!
+
+For example, I might invite the reviewer to assume there's a defect in the
+implementation and ask it to come up with an example of an input that would
+cause the program to misbehave. I can then try out the example for myself.
+
+Even so, I don't treat the approval of a second agent as a quality gate. Adding
+more agents gets me better results. It doesn't get me dependable ones, and it
+leaves me with more moving parts to look after.
+
+=== Testing
+
+Of all the code my agents generate, I scrutinize the automated tests most
+carefully.
+
+If an agent misunderstands a requirement, writes a test based on its
+misunderstanding, and then writes the application code to make the test pass,
+what have we learned when the test passes?
+
+Where practical, I prefer to work test-first. I write the test and get the agent
+to make it pass. And my agents need my express permission to modify existing
+tests. There are, after all, two ways of getting a failing test to pass!
+
+In theory, if the acceptance criteria in my specification are executable and all
+the tests pass, the software is correct and nobody needs to read the code. I'm
+not ready to rely on that yet. I expect to spend less time on review as these
+tools build up a track record, but I can't see myself ever giving it up
+altogether. Tests can tell me a great deal about how the software behaves and
+very little about how it's put together.
+
+So I'm particularly interested in changes to the structure of the software. An
+agent may have introduced multithreading into a hitherto single-threaded
+application. I'd quite like to know about that, however comprehensive the test
+coverage.
+
+=== Feedback
+
+When I find myself making the same corrections to the output of my agents over
+and over again, I try to resist the temptation to make the correction just one
+more time and get on with the next job.
+
+Birgitta Böckeler makes a {link-bockeler}[useful distinction between _guides_
+and _sensors_]. My technical standards and my instructions to agents are
+examples of guides. They tell the agent how I'd like the work done. An automated
+test is an example of a sensor. It tells the agent when it's got something
+wrong.
+
+Correcting the output fixes one mistake, once. So when an agent gets something
+wrong, I try to work out which of the two was missing. Did the agent not know the
+rule? That's a gap in a guide. Did nothing catch it breaking the rule? That's a
+missing sensor. Close the gap and I shouldn't have to make the same correction
+in every future session.
+
+Suppose my agents keep writing database queries in the user interface code. I
+could add a paragraph to my instructions explaining why I'd rather they didn't.
+Or I could write a check that fails the build whenever the user interface
+depends directly on the database. Ideally, I'd do both. And, of course, the
+check works equally well on code I write all by myself.
+
+Crucially, the agent can run the check, too. It can discover for itself that
+it's made a mistake, correct the mistake, and verify the correction, all without
+any intervention from me. Extend this principle to as much of the software
+development process as you can, and you're well on the way to practicing
+xref:garden::agentic-engineering.adoc[agentic engineering].
+
+To an onlooker, this might look very much like vibe coding. In neither case does
+anybody necessarily read every line of the code. But vibe coding takes away the
+review and puts nothing in its place. For knocking up a throwaway prototype to
+try out an idea, I'm quite happy to work that way. Agentic engineering replaces
+the review with checks that produce the same answer however confident the agent
+is in its work.
+
+I still review the work of my agents. But if I take this way of working to its
+logical conclusion, I should write just two things by hand — the guides and the
+sensors. Try not to write anything else! I still make small
+changes by hand following a review, but I treat each one as a hint that a guide
+or a sensor needs some work.
+
+== No longer rationed
+
+Am I any more productive as a consequence of all this?
+
+Well, I've certainly produced an awful lot of software to help me produce
+software!
+
+And I do get more done. But in the context of commercial software delivery, I
+think we're in danger of measuring the productivity gains from AI at entirely
+the wrong point in the process.
+
+Think of a typical enterprise application development project. How much time
+elapses between somebody identifying a desirable change to the application and
+the change being made available to its users? Of this time, how much is spent
+writing program code? How much is spent waiting for the next backlog refinement
+session, a code review, the next round of regression testing, approval from the
+change advisory board, or the next release window?
+
+Most of us still work under Scrum-like processes that are, in truth, incremental
+waterfall. Code that appears in an instant has to wait its turn like any other.
+
+If I can produce code ten times faster than my colleagues can review it, the
+most conspicuous measure of my increased productivity will be the length of the
+queue of pull requests awaiting their attention.
+
+Alongside xref:garden::throughput.adoc[throughput], the
+{link-dora}[DORA research] has long concerned itself with the _stability_ of
+software delivery. It's the potential to improve the quality of the software we
+deliver that interests me most.
+
+How frequently do you do a thorough architectural review of your application?
+When did you last do a threat modeling exercise? How confident are you that the
+architectural diagrams you use to onboard new recruits bear any resemblance to
+the system you have running in production?
+
+These are all things we've known how to do for donkey's years. In my experience,
+they're done infrequently, if at all. Getting all the right people together to
+do a thorough job of any one of them is an expensive business.
+
+Until recently, the only quality checks we could automate were those we could
+reduce to a set of rules: static analysis, type checking, schema validation,
+automated tests. I wouldn't be without any of them. But they can only answer
+questions that somebody has already worked out how to express as a rule.
+
+Does this abstraction earn its keep? Is this the third time we've solved the
+same problem, slightly differently, in three different places? Does this
+specification describe what the customer actually needs?
+
+To answer questions like these, somebody has to read the thing and form an
+opinion. Until now, that somebody had to be a person, which made these checks
+expensive, so we rationed them. When a deadline loomed, they were the first thing
+to be cut.
+
+Let's go back to that export one last time. It's a relatively modest change to
+the application. Wouldn't it be useful, as part of the review of _this one
+change_, to have a first stab at identifying any new security and privacy risks
+we've introduced? Where else in the application do we export the same data? What
+restrictions do we impose on who can export it via those other routes? Do the
+same restrictions apply here? Should they?
+
+This is the sort of investigative work that, given access to the relevant
+documentation and source code, I'm finding the better language models are really
+rather good at. And I can afford to have an agent do it on _every_ change.
+
+I may disagree with every single one of the agent's findings. Run the exercise
+again tomorrow and I may get a different set of findings. So I'd be very
+reluctant to make the approval of an AI security analyst a prerequisite for
+releasing a new version of my software.
+
+But if, as a consequence of the exercise, we discover that there's a whole class
+of users who ought never to be able to export customer data, we can write
+automated tests for that. And we can run those tests on every subsequent change
+to the application, ad infinitum.
+
+Security is just one example. There are lots of other jobs we've always known we
+ought to be doing that I can now give to an agent:
+
+* Review changes against our standards and architectural intent, not just our
+  linting rules.
+
+* Catch the design documentation drifting away from the system as built.
+
+* Interrogate requirements for ambiguity, unstated assumptions, and missing
+  acceptance criteria before any code is written.
+
+* Propose alternative architectures, with the trade-offs made explicit.
+
+* Break a design down into small, incremental units of delivery.
+
+* Audit a codebase for shallow abstractions, tangled dependencies, and repeated
+  patterns.
+
+* Triage incoming issues, reproducing the reported defects ahead of human
+  review.
+
+* Validate the finished software against what its users need, and not only
+  against the acceptance criteria agreed up front.
+
+None of these is a new idea. What's new is that we no longer need to ration
+them.
+
+Somebody still has to decide which of the findings matter. Language models are
+conspicuously bad at this. They don't know how the system came to be the way it
+is, how much change the organization can absorb, or which risks are worth
+carrying. Making these decisions strikes me as a far better use of an
+experienced engineer than reading a diff line by line.
+
+== The fundamentals
+
+If there's a pattern to all this, it's that AI has pushed me back toward the
+fundamentals, just as I assumed it would at the start. Clear requirements.
+Written-down decisions. Small increments. Tests. Review. A human being who's
+xref:garden::accountability.adoc[accountable] for every commit.
+
+The agents do more and more of the typing. The engineering is still mine to do.

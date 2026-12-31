@@ -1,0 +1,211 @@
+= Where did all the jobs go?
+Kieran Potts
+:description: AI is changing the market for software developers. Here are my \
+  predictions for how much work there'll be, who'll do it, and what it'll be like.
+:docinfo: shared
+:nofooter:
+
+:link-canaries: https://digitaleconomy.stanford.edu/news/canariesaug26/
+:link-fred:     https://fred.stlouisfed.org/series/IHLIDXUSTPSOFTDEVE
+
+// TODO: Before publishing, add a date to the author line and list on index.adoc.
+
+Will I still have a job to do, a few years from now, as the capabilities of AI
+tools continue to grow?
+
+I think so. In fact, the future looks bright to me. But I don't think it'll be
+quite the same job, and I'm not sure it'll be equally bright for everybody.
+
+Predictions about technology have a habit of making their authors look foolish.
+So I'm going to write mine down, and we can all come back and have a good laugh
+at them later.
+
+== What happened?
+
+Let's start with what we know. Indeed, the recruitment website, publishes
+{link-fred}[an index of job postings for software developers in the United
+States]. It's set to 100 at the beginning of February 2020, just before the
+pandemic.
+
+By the end of February 2022, the index had reached 234. By May 2025, it had
+fallen to 61. No wonder it's felt a bit bleak out there!
+
+It's tempting to blame AI. But look at the dates. ChatGPT was released at the
+end of November 2022, by which time the index had already fallen to 143.
+Whatever burst that bubble, it wasn't a chatbot. My guess is that a lot of
+companies hired far too many people during the pandemic, when money was cheap,
+and thought better of it when money got more expensive.
+
+Since May 2025, in the very period in which coding agents got good, the index
+has been climbing. By the middle of December 2026, it was back up to 82. That's
+still well short of where it was before the pandemic. And it's one country, one
+website, and a count of advertisements, not of jobs. But it isn't what I'd
+expect to see if we were all being replaced.
+
+== The missing first rung
+
+There's a less cheerful story hiding behind the averages.
+
+Researchers at Stanford have been {link-canaries}[tracking employment in the
+occupations most exposed to AI], software development among them. They don't see
+widespread job losses. But among workers aged 22 to 25, employment in those
+occupations is about 19% lower than it would be had it kept pace with less
+exposed occupations. A year earlier, the gap was 15%. For experienced workers,
+there's no comparable gap.
+
+It's mostly down to employers taking on fewer young people, rather than letting
+go of the ones they have. The researchers are careful to say that they can't
+prove AI is the cause.
+
+They do offer an interesting clue. The young are losing ground in occupations
+that rely on knowledge you can get from a textbook. Experienced workers are
+gaining ground in occupations that rely on knowledge you can only get from
+practice.
+
+That rings true to me. The sort of small, well-specified job I'd once have given
+to a junior developer is exactly the sort of job I now give to an agent.
+
+== More software
+
+My first prediction is that we'll make a great deal more software.
+
+How many times have you thought, "`It'd be handy to have a little program to do
+that`", only to conclude that it'd cost more to develop the software than you'd
+ever save by using it?
+
+The _price elasticity of demand_ for software is high. It has always been thus.
+Over the history of software development, as the cost of making software has
+come down, demand for using software for more and more automation has increased.
+Economists call this sort of thing the xref:garden::jevons-paradox.adoc[Jevons
+paradox].
+
+It needn't be worse software, either. I've come to the conclusion that, with the
+help of AI agents, we can develop better quality software — and, crucially, more
+_secure_ software — at lower cost than ever before.
+
+== More developers, in smaller teams
+
+More software doesn't necessarily mean more software developers. Couldn't the
+agents write all of it?
+
+They could certainly type it. But somebody has to work out what the software is
+for, choose between one design and another, decide which risks are worth taking,
+and answer for the consequences when it goes wrong. The more software we make,
+the more of these decisions there are to be made.
+
+So my second prediction is that the downturn in demand for software developers
+will be short-lived. I reckon we'll have so much more software to develop that
+demand for developers will go up, though each individual organization and
+project may require fewer of us. Delivery teams will be a bit smaller, on
+average.
+
+There's a precedent for this. In _The Mythical Man-Month_, Fred Brooks proposed
+organizing programmers into
+xref:mythical-man-month-50.adoc#_the_surgical_team[surgical teams], in which one
+person does the cutting and everybody else is there to support them. It never
+really caught on. Perhaps it was just waiting for a more affordable supporting
+cast.
+
+== A different job
+
+My third prediction is that our jobs will change. We'll spend much less of our
+time typing out clean, syntactically correct code, and much more time thinking
+about the architecture of our systems, how to secure them, and how to satisfy
+ourselves that they do what they're supposed to do.
+
+Increasingly, I find myself programming in structured English. Much of the effort
+goes into precisely describing the problem, exploring alternative designs, and
+specifying how I'll know when I've got a satisfactory solution.
+
+At the other end of the process, the job is shifting from writing code to
+evaluating it. Is it reliable? Is it secure? Will it scale?
+
+It takes a fair amount of technical expertise to know which questions to ask.
+I'm quite happy to delegate to an agent the job of working out how to do
+something or other with a particular version of the Spring Framework. I'd be
+very uncomfortable reviewing its work if I didn't understand how a database
+transaction works.
+
+I no longer need to carry all of Spring's APIs around in my head, or every one
+of AWS's services. I do need to understand why a particular architecture is
+appropriate, why an API might fail, why a database won't scale, and why a
+solution that appears to work might be insecure. I expect a good grounding in
+the fundamentals of computer science to be worth a great deal more than
+familiarity with the latest framework.
+
+== Power skills
+
+I suspect that what constitutes effective use of AI in a software product team
+has very little in common with what constitutes effective use of AI in the
+finance, HR, or marketing departments of the same organization.
+
+But I imagine we'd have quite a lot in common if we compared notes on the skills
+we're finding most useful in our work. The ability to identify a problem,
+challenge an assumption, make a connection between two apparently unrelated
+things, come up with an original idea, and communicate it convincingly to other
+people. The ability to exercise good judgment in the absence of conclusive
+evidence.
+
+We rather disparagingly refer to these as "`soft skills`". I prefer "`power
+skills`".
+
+Critical thinking has gone from desirable to essential. It's never been easier
+to come by a plausible answer. We need to get better at asking what evidence
+there is to support it, what assumptions have been made, and what might be
+missing.
+
+If I were advising somebody on which skills to invest in, I'd suggest
+computational thinking, critical thinking, systems thinking, problem solving, AI
+literacy, and the ability to judge the quality of a piece of work they didn't
+produce themselves.
+
+== Where will the next lot come from?
+
+This is the bit that worries me.
+
+How did those of us with good judgment come by it? By writing a lot of bad code,
+for the most part, and having somebody more experienced point out what was wrong
+with it. If employers stop taking on beginners because an agent can do a
+beginner's work, who'll be reviewing the agents' work in 15 years' time?
+
+It's in no individual employer's interest to solve this problem. Training a
+junior developer is expensive, and there's nothing to stop them from taking
+their new skills elsewhere.
+
+So my fourth prediction is a shortage of experienced developers, followed by a
+sudden rediscovery of the apprenticeship. The employers who carry on hiring
+juniors in the meantime will look very clever.
+
+I think the work we give to beginners will have to change, too. They'll need to
+learn to read code critically much earlier in their careers than I did. On the
+other hand, they'll have something I'd have loved to have had when I was
+starting out: a tutor with endless patience for silly questions.
+
+== For the record
+
+Here are my predictions, then, along with a couple more for good measure.
+
+. Falling costs will lead to more software being made, not to the same amount of
+  software being made by fewer people.
+
+. Demand for software developers will recover, but they'll work in smaller teams.
+
+. We'll be hired for our judgment, more than for our knowledge of any particular
+  language or framework.
+
+. We'll run short of experienced developers, and employers will regret not having
+  trained more of them.
+
+. There'll be a resurgence in the popularity of the
+  xref:garden::waterfall-model.adoc[waterfall model], under the guise of
+  xref:garden::spec-driven-development.adoc[spec-driven development], and we'll
+  have to learn all over again why we gave it up.
+
+. One of the many competing coding agents will emerge as the industry favorite,
+  much as VS Code has among code editors.
+
+What would change my mind? If the cost of making software keeps on falling, and
+the amount of software being made keeps on rising, and demand for developers
+falls regardless, then I'm wrong about where the bottleneck is.
+
+I'll mark my own homework at the end of 2027.
