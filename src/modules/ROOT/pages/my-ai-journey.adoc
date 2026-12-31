@@ -321,9 +321,12 @@ Docker socket to start the server, so there's still a highly privileged
 component in this arrangement.
 
 Requests to language models go via a LiteLLM proxy on the host. This is where I
-keep the API keys, so they never enter the agent's container. Two further Pi
-extensions screen for potential secrets and keep a record of the agent's
-activities.
+keep the API keys, so they never enter the agent's container. It's also the one
+way out: if I choose a cloud-hosted model, whatever the agent reads goes to that
+model's provider.
+
+Two further Pi extensions screen for potential secrets and keep a record of the
+agent's activities.
 
 What Genie doesn't do is ask for my approval. The agent modifies files without
 prompting me. A prompt with nobody there to answer it is theater, not a control.
