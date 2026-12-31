@@ -46,6 +46,35 @@ But what's given me the most pleasure — something I hadn't anticipated at
 all — is having "someone" to bounce ideas off even when I'm working on my own.
 Computer programming can be quite a lonely occupation. Not any more.
 
+But will I still have a job to do, a few years from now, as the capabilities of
+AI tools continue to grow exponentially?
+
+AI is clearly having an impact on the jobs market, though there are other
+economic factors at play at the moment, too. I suspect the downturn in demand
+for software developers will be short-lived. The future looks bright to me.
+
+I've come to the conclusion that, with the help of AI agents, we can develop
+better quality software — and, crucially, more _secure_ software — at lower
+cost than ever before.
+
+How many times have you thought, "It'd be handy to have a little program to
+do that", only to conclude that it'd cost more to develop the software than
+you'd ever save by using it?
+
+The _price elasticity of demand_ for software is high. It has always been thus.
+Over the history of software development, as the cost of making software has
+come down, demand for using software for more and more automation has
+increased.
+
+I reckon we'll have so much more software to develop that demand for software
+developers will go up — though each individual organization and project may
+require fewer of us. Delivery teams will be a bit smaller, on average.
+
+But our jobs will change. We'll spend much less of our time typing out clean,
+syntactically correct code, and much more time thinking about the architecture
+of our systems, how to secure them, and how to satisfy ourselves that they do
+what they're supposed to do.
+
 == How do you know it works?
 
 Take a very simple example from this blog.
