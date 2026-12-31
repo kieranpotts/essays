@@ -4,9 +4,13 @@ Kieran Potts, 31 December 2026
 :docinfo: shared
 :nofooter:
 
+:link-basalt:        https://getbasalt.ai/
 :link-claude-code:   https://claude.com/claude-code
 :link-codex:         https://chatgpt.com/codex/
+:link-devstral:      https://ollama.com/library/devstral-small-2
 :link-genie:         https://github.com/kieranpotts/genie
+:link-inkling:       https://ollama.com/library/inkling-2-mini
+:link-muse:          https://ollama.com/library/muse-glimmer-1.5
 :link-ollama:        https://ollama.com/
 :link-pi:            https://pi.dev/
 :link-pi-extensions: https://github.com/kieranpotts/pi
@@ -197,6 +201,11 @@ So I don't give my agents full autonomy. I want them working inside
 xref:garden::guardrail.adoc[guardrails] built from ordinary, deterministic
 program code. The reliable part of the system is the part that _isn't_ the
 model.
+
+I don't even trust the frontier models, such as GPT-6.3 Astra and Claude Opus
+5.6. They still make mistakes, and they tend to produce needlessly verbose
+output. They'll write tests for code paths rather than
+xref:garden::use-case.adoc[use cases], for example.
 
 No doubt the models will continue to improve. I'd still sooner design my systems
 so that I need to trust them less.
@@ -409,6 +418,24 @@ increments toward a xref:garden::big-design-up-front.adoc[big up-front design].
 By the time a local model gets involved, the difficult decisions have already
 been made, and it only has to concern itself with the next step.
 
+I've mostly been lazy and stuck with Qwen. But there are other well-regarded
+models that ought to fit comfortably on my graphics card. These are the ones I
+want to try next:
+
+* *{link-muse}[Muse Glimmer 1.5].* I haven't explored Meta's Muse models all
+  that much. This one has 30 billion parameters and is designed for coding and
+  agentic work. It was released less than two weeks ago, and it's well ahead of
+  Qwen3.8-27B in the early independent benchmarks.
+
+* *{link-inkling}[Inkling 2 Mini].* This is a 26-billion-parameter model from
+  Thinking Machines, only a fraction of which is active at any one time. Its
+  makers warn that it may delete or overwrite files without asking, so it
+  definitely won't be leaving the devcontainer!
+
+* *{link-devstral}[Devstral Small 2].* At 24 billion parameters, Mistral's
+  coding model is the smallest of the three. It's a year old now, but it was
+  built specifically for exploring codebases and editing multiple files.
+
 == Experiments
 
 I've dabbled in xref:garden::loop-engineering.adoc[loop engineering], too. I
@@ -433,6 +460,14 @@ I've made a start on a suite of xref:garden::ai-eval.adoc[evals] for my
 collection of skills, beginning with the one that writes my commit messages.
 Next on my to-do list is to extend it to the rest, so that I can find out how
 well a new model performs on a representative sample of _my_ work.
+
+There are plenty more tools I want to explore, too. {link-basalt}[Basalt], for
+one, has a good reputation in the Reddit threads I've read. It's a service for
+improving AI assistants that are already in production. Each night, it analyzes
+the previous day's conversations with users, looking for patterns in what went
+wrong. In the morning, it opens a pull request with a proposed fix — to the
+system prompt, say, or a tool definition — which it has already tested against a
+set of known good examples.
 
 I've written up my current recommendations in xref:standards::061.adoc[TS-61, AI
 tools]. I expect to be revising it frequently for some time yet.
