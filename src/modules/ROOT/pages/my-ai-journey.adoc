@@ -238,16 +238,10 @@ locally installed and cloud-hosted models via the same API on my workstation,
 which makes it very easy to chop and change models in Pi.
 
 My workstation has a single discrete AMD graphics card with 32 GB of video RAM.
-I run Ollama on ROCm. The figure of interest to me when evaluating a model is
-how much memory it consumes _in use_. As well as fitting the model itself into
-video RAM, I need to allow for the memory consumed as the context window fills
-up.
-
-I've settled on a context window of 32,768 tokens for most of my local models. I
-use `ollama ps` to check that the whole lot fits on the GPU. I have about as
-much main memory as I have video memory, and a fair proportion of the former is
-already spoken for. There's precious little scope for offloading work to the CPU
-before the machine starts swapping.
+That has to accommodate both the model itself and the memory it consumes as the
+context window fills up. I've settled on a context window of 32,768 tokens for
+most of my local models. There's very little scope for offloading work to the
+CPU before the machine starts swapping.
 
 All of which is quite a good incentive to keep the jobs small and be selective
 about what I put in the context window!
@@ -262,10 +256,8 @@ access to the frontier models.
 
 === Pi
 
-I've experimented with Codex CLI, Amp, Factory Droid, and OpenCode, among
-others. I used OpenCode a lot earlier in the summer and I think it's an
-excellent choice if you want something that works out of the box. I eventually
-settled on Pi because of the ease with which I could adapt it to my own ends.
+I tried several other harnesses, OpenCode among them, before settling on Pi
+because of the ease with which I could adapt it to my own ends.
 
 Pi is closer to a framework for building your own harness than to a finished
 product. Its system prompt is under 1,000 tokens, roughly a tenth of the size of
@@ -280,18 +272,13 @@ Most harnesses ask you to approve each action. Before long, you're pressing
 protecting your system by running the agent in a container.
 
 I've written {link-pi-extensions}[a few extensions to Pi]. One, `role-switcher`,
-allows me to change Pi's job description by picking a role from a menu. Each
-role is defined in a Markdown file containing a system prompt and, optionally,
-the model to use, how much thinking to do, and which tools are available to it.
+allows me to change Pi's job description, along with the model and tools it
+uses, by picking a role from a menu.
 
 Two more extensions, `tool-gate` and `command-gate`, prompt me for permission
-before allowing Pi to do things like modify a file or read a file that looks
-like it might contain secrets. The latter replaces Pi's `bash` tool. It runs a
-small selection of commands such as `ls` and `grep` without troubling me, asks
-about others, and dispenses with the shell altogether. Which means I've had to
-forgo the conveniences of pipes and redirects, too.
-
-When in doubt, both extensions ask. If nobody answers, they take that as a no.
+before allowing Pi to do things like modify a file, run anything but the most
+innocuous of commands, or read a file that looks like it might contain secrets.
+If nobody answers, they take that as a no.
 
 But neither is a security boundary. They run in the same process as the agent.
 The real boundary is the devcontainer, which I'll come to later. The extensions
@@ -323,25 +310,20 @@ gets no route to the outside world.
 image::diagrams/genie-architecture.svg[opts=inline]
 
 Pi runs in a container with all its built-in tools disabled. The container has
-no network route to the outside world. Even DNS lookups fail. The agent runs as
-an unprivileged user, with every Linux capability dropped, a read-only root
-filesystem, and limits on memory and processes. There's no Git, `curl`, `wget`, or
-`ssh` in the image for it to fall back on.
+no network route to the outside world. Even DNS lookups fail. And there's no
+Git, `curl`, `wget`, or `ssh` in the image for the agent to fall back on.
 
 To so much as read a file, the agent has to make a request via the
 xref:garden::model-context-protocol.adoc[Model Context Protocol] (MCP) to a
-filesystem server running in another container. The server restricts access to a
-single project directory. The intervening gateway controls which tools are
-available. The gateway itself has access to the host's Docker socket to start
-the server, so there's still a highly privileged component in this arrangement.
+filesystem server running in another container, which restricts access to a
+single project directory. The intervening gateway has access to the host's
+Docker socket to start the server, so there's still a highly privileged
+component in this arrangement.
 
 Requests to language models go via a LiteLLM proxy on the host. This is where I
-keep the API keys, so they never enter the agent's container, and where I
-configure which model to use for each role.
-
-Two further Pi extensions, `secret-sentry` and `audit-log`, screen filenames and
-tool output for potential secrets and keep a record of the agent's activities,
-respectively.
+keep the API keys, so they never enter the agent's container. Two further Pi
+extensions screen for potential secrets and keep a record of the agent's
+activities.
 
 What Genie doesn't do is ask for my approval. The agent modifies files without
 prompting me. A prompt with nobody there to answer it is theater, not a control.
