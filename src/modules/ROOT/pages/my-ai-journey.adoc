@@ -59,11 +59,14 @@ I decided to spend a few months over the summer redesigning my SDLC from
 scratch. I worked it all out in the course of developing a real piece of
 software, one of my own personal projects.
 
-I work in small increments. For each one I go through much the same process of
-requirements analysis, design, planning, construction, testing, and review as I
-have done throughout my career. Nowadays I'm much more explicit about where one
-activity ends and the next begins, because I may want to employ a different
-agent for each.
+I work in small increments. The activities themselves haven't changed. For each
+increment I still go through requirements analysis, design, planning,
+construction, testing, and review, as I have done throughout my career.
+
+What's changed is who does the work, and how it gets from one activity to the
+next. I used to drift back and forth between them, carrying most of the details
+around in my head. Now I may want to employ a different agent for each, so I
+have to be much more explicit about where one ends and the next begins.
 
 It's at the seams between these activities that I find I need to take the most
 care. Each activity takes a document of some sort as its starting point and
