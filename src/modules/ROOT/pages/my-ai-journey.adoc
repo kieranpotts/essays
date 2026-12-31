@@ -449,12 +449,64 @@ apart is how closely I'm watching.
 
 When I'm developing a substantial new feature, I'm very much _at the keyboard_.
 I'm in almost continuous conversation with an agent, trying out ideas, reviewing
-its work as it goes along, and frequently changing my mind. I mostly use
-{link-claude-code}[Claude Code] for this, in VS Code, Zed, or a terminal.
+its work as it goes along, and frequently changing my mind.
 
-Claude Code does a lot behind the scenes to manipulate the context. That suits
-me well enough when I'm there to steer, but I find it makes a poor foundation
-for repeatable workflows.
+This may seem at odds with what I said earlier about one-shot prompts and fresh
+sessions. But a one-shot prompt is only any use once I know what I want, and
+when I'm starting on something new, I often don't. Talking it through is how I
+find out.
+
+=== Being interviewed
+
+Language models are inclined to tell me what I want to hear. If I describe a
+half-baked idea to an agent and ask what it thinks, there's a fair chance I'll
+be congratulated on it.
+
+So I have a few skills that turn the conversation around. The agent asks the
+questions, one at a time, and it's told to push back if my answers are vague or
+contradict something I said earlier.
+
+The one for working out requirements wants an example of every business rule I
+come up with, and a counterexample, too. If I get ahead of myself and start
+describing a solution, it steers me back to the problem.
+
+The one for refining a design goes through my draft, looking for anything I've
+left undecided. It suggests an answer to each of its own questions, so I need
+only agree or explain why not. It also checks what I tell it against the code,
+which doesn't always work the way I think it does.
+
+I said that working with an agent was like having a rubber duck that talks back.
+This one argues.
+
+=== Knowing when to stop
+
+A long, meandering conversation is exactly where
+xref:garden::context-rot.adoc[context rot] sets in. So I don't want to leave it
+until the end of the session to write up what we've agreed. When we're working
+on a design, the agent updates the draft each time we settle something. If the
+session goes off the rails, I haven't lost much.
+
+If I have to break off halfway through a job, I have another skill for writing a
+handover note. It tells the next agent what's been done, what's left to do, and
+which dead ends to avoid.
+
+Once the big questions are settled, the conversation has served its purpose. I
+can close the session and leave the next step to an agent that works from the
+documents.
+
+=== Claude Code
+
+I mostly use {link-claude-code}[Claude Code] for this sort of work, in VS Code,
+Zed, or a terminal.
+
+I let it edit files without asking me first. I'm there to see the changes as it
+makes them, and none of them will be committed until I've reviewed the diff. It
+still has to ask before it runs any command that I haven't approved in advance.
+
+Claude Code does a lot behind the scenes to manipulate the context. I've turned
+off its automatic memory, because I'd rather it learned about a project from
+documentation that I can read, too. The rest suits me well enough when I'm there
+to steer, but I find it makes a poor foundation for repeatable workflows.
 
 == In the next pane
 
