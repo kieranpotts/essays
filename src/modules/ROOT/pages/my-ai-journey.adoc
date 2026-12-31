@@ -25,10 +25,16 @@ Kieran Potts, 31 December 2026
 
 In 2026, AI coding xref:garden::agent.adoc[agents] turned my software
 development life cycle (SDLC) on its head. I'm still refining how I work with
-them, and my SDLC will surely continue to evolve throughout 2027 and beyond. But
-I want to capture a snapshot of how I work at the end of 2026. I intend this to
-be the first in a regular — perhaps annual — series, recording how my approach
+them, and my new SDLC will surely continue to evolve throughout 2027 and beyond.
+But I want to capture a snapshot of how I work at the end of 2026. I intend this
+to be the first in a regular — perhaps annual — series, recording how my approach
 to software development changes as this paradigm shift unfolds.
+
+We're all still working out what the new SDLC looks like. Certainly, the one I
+follow for my personal projects, which I describe here, is very different from
+the ones we followed on my two most recent client projects. On both, working
+with Claude was very much an interactive process, with a
+xref:garden::human-in-the-loop.adoc[human in the loop] at every turn.
 
 The turning point for me was the release of Claude Opus 4.5 in November 2025.
 That's when I really started to appreciate the power of this new category of
@@ -42,14 +48,16 @@ working with AI agents has rekindled my love of computer programming.
 
 For one thing, I can get so much _more_ done. If I'm in two minds about how to
 design a bit of software, I can often afford to try out both ideas and see which
-works best. I can work at a higher level of abstraction for longer, too. While
-an agent gets on with implementing an API, for example, I can try writing some
-client code to see how the API feels to use. There's much less switching back
-and forth between design and implementation. I can also get up to speed in
-unfamiliar problem domains, and find my way around large codebases, much more
-quickly. And working with an agent is a great way to learn a new programming
-language on the job. I'm loving getting to know Kotlin a bit better at the
-moment!
+works best. Hell, I can even build both at the same time, with two or more
+agents working in adjacent Git worktrees of the same code repository.
+
+I can work at a higher level of abstraction for longer, too. While an agent gets
+on with implementing an API, for example, I can try writing some client code to
+see how the API feels to use. There's much less switching back and forth between
+design and implementation. I can also get up to speed in unfamiliar problem
+domains, and find my way around large codebases, much more quickly. And working
+with an agent is a great way to learn a new programming language on the job. I'm
+loving getting to know Kotlin a bit better at the moment!
 
 But what's given me the most pleasure — something I hadn't anticipated at all —
 is having someone to bounce ideas off, even when I'm working on my own. Computer
@@ -64,21 +72,23 @@ I spent a few months over the summer redesigning my SDLC from scratch. I worked
 it all out while developing a real piece of software, one of my own personal
 projects.
 
-I work in small increments. For each one, I still go through requirements
-analysis, design, planning, construction, testing, and review, as I have done
-throughout my career. The activities themselves haven't changed.
+I still work in small increments. For each one, I still go through a full cycle
+of requirements specification, design, delivery planning, and then small loops
+of incremental construction, testing, and review.
 
-What's changed is who does the work, and how it gets from one activity to the
-next. I used to drift back and forth between activities, carrying most of the
-details around in my head. Now I may want to employ a different agent for each,
-so I have to be much more explicit about where one ends and the next begins.
+When I did all this myself, I could flit back and forth between the SDLC phases,
+without giving much thought to where one ended and the next began. I had most of
+the details in my head. Now, if I want one agent to work on the design and
+another to plan how to deliver it, I have to work out exactly what the second
+agent needs from the first one. My focus is increasingly on what artifacts get
+communicated between agents at the seams between the SDLC phases.
 
-I find I need to take the most care at the seams between these activities. Each
-activity takes a document of some sort as its starting point and produces
-another. The specification informs the design. The specification and the design
-together inform the plan. The coding agents work their way through the plan, one
-increment at a time. If I'm vague about what should cross the seam, the agent on
-the other side will fill in the gaps for itself.
+I've designed my agentic workflow such that one agent, running one skill that
+serves as a single-shot prompt, performs a single discrete step in a fresh
+session — no context flowing over from the last one. Each agent reads some
+artifacts from disk, and writes something back to disk. The specification
+informs the design. The specification and the design together inform the plan.
+The coding agents work their way through the plan, one increment at a time.
 
 == Documentation
 
