@@ -1,6 +1,6 @@
 = My AI journey (so far)
-Kieran Potts, 22 November 2026
-:description: A snapshot of how I work with AI coding agents in late 2026.
+Kieran Potts, 31 December 2026
+:description: A snapshot of how I work with AI coding agents at the end of 2026.
 :docinfo: shared
 :nofooter:
 
@@ -22,10 +22,11 @@ Kieran Potts, 22 November 2026
 
 In 2026, AI coding xref:garden::agent.adoc[agents] turned my software
 development life cycle (SDLC) on its head. I'm still refining my AI-assisted
-ways of working, and my SDLC will surely continue to evolve in 2027 and beyond.
-I intend this to be the first in a regular — perhaps annual — series of
-snapshots of my changing approach to software development as this paradigm
-shift unfolds.
+ways of working, and my SDLC will surely continue to evolve throughout 2027 and
+beyond. But now I want to capture a snapshot in time, a permanent record of how
+I work at the end of 2026. I intend this to be the first in a regular — perhaps
+annual — series of snapshots of my changing approach to software development as
+this paradigm shift unfolds.
 
 The turning point for me was the release of Claude Opus 4.5 in November 2025.
 That's when I really started to appreciate the power of this new category of
@@ -34,7 +35,7 @@ see how much of my work I can delegate to AI agents, which types of task I can
 hand over, and how best to get consistently good results from the "genies".
 
 It's been great fun. I read a lot of posts on Reddit by software developers who
-are feeling burned out by pressure from their employers to adopt AI tools.
+are feeling burnt out by pressure from their employers to adopt AI tools.
 For me, working with AI agents has rekindled my love of computer programming.
 
 For one thing, I can get so much _more_ done. If I'm in two minds about how
@@ -54,85 +55,120 @@ you're a contractor. It's surprising how much less lonely it feels just to
 be able to talk a problem through as I'm working on it. A rubber duck that talks
 back, if you like. I do better work for it, and the days fly by.
 
-== How do you know it works?
+== Back to first principles
 
-Take a very simple example from this blog.
+I decided to spend a few months over the summer redesigning my SDLC from
+scratch. I worked it all out in the course of developing a real piece of
+software, one of my own personal projects.
 
-The publication date of each of my blog posts is included in the byline,
-immediately below the title. When I build my website, a script extracts the date
-from this line and uses it to generate the RSS, Atom, and JSON feeds.
+Up until then I'd been making little adjustments to the way I worked as I
+found more things for the genies to do. But it struck me that even when I
+was working on my own, I now had a whole team of programmers at my disposal.
+Had I known that from the outset, would I ever have organized my work the
+way I did?
 
-What happens if I omit the date, or write it in a format that the script doesn't
-recognize?
+My starting assumption was that, to get the most out of my new team, I'd
+need to double down on good old-fashioned software engineering practices.
 
-The website builds successfully. The blog post is published. If you visit my
-website, you'll be able to read it. But if you subscribe to my blog via any of
-the feeds, you'll be none the wiser. The script quietly skips over the post.
+In particular, I'd want lots and lots of feedback on the quality of the
+software as it evolved. How soon after introducing a bug could one of my
+programmers find out about it? And how much more code might it have written in
+the meantime?
 
-Now, suppose I ask an AI coding agent to add a new post to my blog. How do I
-satisfy myself that it's done the job properly?
+So far, my assumption has held good. The practices we spent decades devising to
+compensate for the limitations of human programmers work remarkably well for AI
+programmers, too. At the rate my new recruits turn out code, any corners we cut
+soon catch up with us. I'd argue that almost everything we learned from Extreme
+Programming, Continuous Delivery, and lean software development matters _more_
+now.
 
-I could preview the web page in my browser. Looks good to me. Ship it! This,
-broadly speaking, is xref:garden::vibe-coding.adoc[vibe coding]. For knocking up
-a throwaway prototype to try out an idea, I'm quite happy to work this way.
-
-Or I could review the changes made by the agent, just as I would review the work
-of a colleague. This is how I imagine most of us got started with
-xref:garden::agentic-engineering.adoc#_the_spectrum[AI-assisted software development].
-Of course, it would help enormously if I happened to know about this peculiar
-dependency of the feed builder on the format of the byline.
-
-Or I could write a little program to check that every blog post has a date in a
-format the feed builder understands. Which is what I've done. The check runs as
-part of my continuous integration process. (It also checks that I've remembered
-to add a link to the new post from the index page!)
-
-Crucially, the agent can run this program, too. It can discover for itself that
-it's made a mistake, correct the mistake, and verify the correction, all without
-any intervention from me.
-
-Extend this principle to as much of the software development process as you can,
-and you're well on the way to practicing
-xref:garden::agentic-engineering.adoc[agentic engineering].
-
-To an onlooker, this might look very much like vibe coding. In neither case does
-anybody necessarily read every line of the code. But vibe coding takes away the
-review and puts nothing in its place. Agentic engineering replaces it with
-checks that produce the same answer however confident the agent is in its work.
-
-Incidentally, if the agent were to put last year's date on this blog post, my
-little program would be perfectly happy with that.
-
-I still review the work of my agents.
-
-== Agentic waterfall
-
-When I started out, I made the assumption that, to get the most out of AI coding
-agents, I'd need to double down on good old-fashioned software engineering
-practices. In particular, I'd want lots and lots of feedback on the quality of
-the evolving software, as early and as frequently as possible.
-
-So far, this assumption has held good.
+And curiously enough, just when I can least afford to skimp on documentation,
+automated testing, and refactoring, all three have become considerably cheaper.
+I can even afford to build two prototypes to settle a difference of opinion
+with myself!
 
 Program code has never been cheaper to produce, and I've never had less reason
-to take it on trust. If anything, I'm even less inclined than I was previously to
-review massive changesets. There's a good chance that mine will be the first
-pair of eyes ever to have looked at any of this code. And in the time it takes
-me to review one such changeset, my team of programmers could have produced
-several more!
+to take it on trust. There's a good chance that mine will be the first pair of
+eyes ever to have looked at any of this code. I'm even less inclined than I
+used to be to review a massive changeset. In the time it takes me to review
+one, my team could have produced several more!
 
-I want to make changes to my software in very small increments. For each
-increment, I go through much the same process of requirements analysis, design,
-planning, construction, testing, and review as I have done throughout my career.
-Nowadays I'm much more explicit about where one activity ends and the next
-begins, because I may want to employ a different agent for each.
+So the amount of work I have on the go at any one time is largely determined by
+how quickly I can review it. I want each increment small enough to understand,
+review, test, and, if needs be, undo independently of the others. And the
+smaller the increments, the more frequently we can integrate our work and the
+less opportunity there is for our respective versions of the software to
+diverge.
+
+How small an increment? Well, suppose I'm working on the software that
+generates the news feeds for this blog. I might write a test to check that
+every post has a publication date. If the test fails, getting it to pass might
+be quite enough for one sitting.
+
+By writing the test first I've given the agent an unambiguous acceptance
+criterion. Anyone can run the test to see if the job's done. And by dividing
+the work between us we stand a better chance of spotting a mistaken assumption
+that might otherwise have found its way into both the program and the test.
+
+How soon can the agent run that test? Starting from a clean checkout, I'd like
+my new recruit to be able to reproduce my development environment, build the
+software, and run the entire test suite with a single command, without any help
+from me. I'll automate pretty much anything we do repeatedly, from formatting
+and linting the code to deploying the software.
+
+Better still, could we make it impossible to construct a published post without
+a publication date? It's surprising how many bugs you can rule out altogether
+with a little thought given to your data types, schemas, and database
+constraints.
+
+I want the contract for each interface spelled out, too. What must be true
+before I call a function? What does it guarantee on its return? What must hold
+true throughout?
+
+Of course, a post with a perfectly good publication date might still go missing
+from the feed. I want to be able to trace its progress through the running
+software and see where it got to. And once we've fixed the bug there's the
+small matter of working out how it escaped our attention in the first place.
+What regression test, automated check, or amendment to our instructions would
+have caught it?
+
+With any luck my programmer will need to know very little about the rest of the
+software to fix a bug in the feed generator. That's as good an argument as any
+for high cohesion and low coupling. I'm ruthless about standardizing project
+layouts, naming conventions, and design patterns, too. Once you've found your
+way around one bit of the codebase, you ought to be able to find your way
+around the rest.
+
+Keeping things simple takes some doing. It's quite extraordinary how quickly an
+agent can complicate the simplest of programs. I have to refactor pretty much
+continuously just to pay off the technical debt as fast as we accumulate it.
+
+Anything that goes without saying among the regulars on a project needs writing
+down for the benefit of the next recruit. That includes why we settled on a
+particular design, what else we considered, what we tried and subsequently
+abandoned, and why. Having gone to the trouble of trying out both my ideas for
+the design of an API, for example, I'd be a bit miffed if the first thing my
+next recruit did was to suggest we try the other one again!
+
+And I want the whole lot under version control. The requirements,
+specifications, designs, plans, prompts, configuration files, development
+tools, instructions for setting up a development environment, scripts for
+deploying the software. Everything.
+
+For each little increment I go through much the same process of requirements
+analysis, design, planning, construction, testing, and review as I have done
+throughout my career. Nowadays I'm much more explicit about where one activity
+ends and the next begins, because I may want to employ a different agent for
+each.
 
 It's at the seams between these activities that I find I need to take the most
-care. Each activity consumes a document of some sort and produces another. The
-specification feeds the design. The specification and the design feed the plan.
-The plan feeds the construction, one increment at a time. If I'm vague about
-what should cross the seam, the agent on the other side will fill in the gaps
-for itself.
+care. Each activity takes a document of some sort as its starting point and
+produces another. The specification informs the design. The specification and
+the design together inform the plan. The programmers work their way through the
+plan, one increment at a time. If I'm vague about what should cross the seam,
+the agent on the other side will fill in the gaps for itself.
+
+== Agile waterfall
 
 This probably sounds very much like the
 xref:garden::waterfall-model.adoc[waterfall model] of software development.
