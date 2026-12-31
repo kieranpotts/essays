@@ -36,44 +36,23 @@ hand over, and how best to get consistently good results from the "genies".
 It's been great fun. I read a lot of posts on Reddit by software developers who
 are feeling burned out by pressure from their employers to adopt AI tools.
 For me, working with AI agents has rekindled my love of computer programming.
-For one thing, I can get up to speed in unfamiliar problem domains and find my
-way around large, unfamiliar codebases more quickly than I could previously.
 
-And it's a great way to learn a new programming language on the job. I'm loving
-getting to know Kotlin a bit better, at the moment.
+For one thing, I can get so much _more_ done. If I'm in two minds about how
+to design a bit of software, I can often afford to try out both ideas and see
+which works best. I can work at a higher level of abstraction for longer, too.
+While an agent gets on with implementing an API, for example, I can try
+writing some client code to see how the API feels to use. There's much less
+switching back and forth between design and implementation. I can get up to
+speed in unfamiliar problem domains and find my way around large codebases
+much more quickly. And it's a great way to learn a new programming language on
+the job. I'm loving getting to know Kotlin a bit better at the moment!
 
 But what's given me the most pleasure — something I hadn't anticipated at
-all — is having "someone" to bounce ideas off even when I'm working on my own.
-Computer programming can be quite a lonely occupation. Not any more.
-
-But will I still have a job to do, a few years from now, as the capabilities of
-AI tools continue to grow exponentially?
-
-AI is clearly having an impact on the jobs market, though there are other
-economic factors at play at the moment, too. I suspect the downturn in demand
-for software developers will be short-lived. The future looks bright to me.
-
-I've come to the conclusion that, with the help of AI agents, we can develop
-better quality software — and, crucially, more _secure_ software — at lower
-cost than ever before.
-
-How many times have you thought, "It'd be handy to have a little program to
-do that", only to conclude that it'd cost more to develop the software than
-you'd ever save by using it?
-
-The _price elasticity of demand_ for software is high. It has always been thus.
-Over the history of software development, as the cost of making software has
-come down, demand for using software for more and more automation has
-increased.
-
-I reckon we'll have so much more software to develop that demand for software
-developers will go up — though each individual organization and project may
-require fewer of us. Delivery teams will be a bit smaller, on average.
-
-But our jobs will change. We'll spend much less of our time typing out clean,
-syntactically correct code, and much more time thinking about the architecture
-of our systems, how to secure them, and how to satisfy ourselves that they do
-what they're supposed to do.
+all — is having someone to bounce ideas off, even when I'm working on my own.
+Computer programming can be quite a lonely occupation, particularly when
+you're a contractor. It's surprising how much less lonely it feels just to
+be able to talk a problem through as I'm working on it. A rubber duck that talks
+back, if you like. I do better work for it, and the days fly by.
 
 == How do you know it works?
 
