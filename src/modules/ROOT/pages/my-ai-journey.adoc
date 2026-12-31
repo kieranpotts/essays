@@ -9,6 +9,7 @@ Kieran Potts, 31 December 2026
 :link-codex:         https://chatgpt.com/codex/
 :link-devstral:      https://ollama.com/library/devstral-small-2
 :link-genie:         https://github.com/kieranpotts/genie
+:link-gitex:         https://github.com/kieranpotts/gitex
 :link-inkling:       https://ollama.com/library/inkling-2-mini
 :link-muse:          https://ollama.com/library/muse-glimmer-1.5
 :link-ollama:        https://ollama.com/
@@ -298,10 +299,33 @@ If I could offer just one practical tip to anyone getting started with coding
 agents, it would be to prevent them from committing their changes to version
 control.
 
+A commit is the point at which an agent's work becomes mine. I want to be the
+one who decides what goes into it.
+
+=== Clean in, dirty out
+
 I want the end result of an agent's work to be a dirty working tree. I can then
 review the diff at my leisure, discard some of the changes, make some more of my
 own, and decide how best to organize what's left into a series of commits, each
-with an explanation of why the change was made.
+with an explanation of why the change was made. The commit log is documentation,
+too, and the next agent may well read it.
+
+I want the agent to start with a clean working tree, as well. If there are any
+uncommitted changes lying around, nearly all my skills tell the agent to stop
+and let me know. It mustn't stash them, commit them, or throw them away to get
+around the problem. So when the job's done, I know that everything in the diff
+is the agent's doing. If I don't like it, I can discard the lot without losing
+any work of my own.
+
+This has a useful side effect. The next agent won't start work in that tree
+until I've dealt with whatever the last one left behind, so I can't put off the
+review for long.
+
+=== Reading the diff
+
+None of this does any good unless I actually read the diff. That's another
+reason for working in small steps. My planning skill aims for steps that can
+each be reviewed in less than half an hour.
 
 I look especially carefully at changes to package manifests and lockfiles.
 Language models have a habit of inventing plausible names for packages that
@@ -316,11 +340,20 @@ myself of xref:garden::accountability.adoc[responsibility] for a production
 incident on the grounds that I didn't write the offending line of code. Imagine
 trying that one on a customer!
 
+=== Scripts before agents
+
 There seems to be a growing tendency in our industry to use AI for absolutely
 everything. If I can automate a task with an ordinary shell script, I will. I
-rarely ask an agent to create a branch, merge one, or commit changes to version
-control. I can do these things myself, and if I find myself doing them often
-enough, I'll write a little script to do them for me.
+rarely ask an agent to create a branch or merge one, for example. I can do these
+things myself, and if I find myself doing them often enough, I'll write a little
+script to do them for me. I have a whole suite of {link-gitex}[Git extensions]
+for this sort of thing.
+
+Commit messages are the exception, because no script can write a good one. I
+have a skill for that. I choose which changes to stage, and the agent writes the
+message and makes the commit. It's a small enough job for a small, fast model.
+
+=== Enforcing the rule
 
 For a long time, I prevented agents from staging, committing, or pushing changes
 from within my development container, and made all my commits from the host
@@ -332,6 +365,11 @@ I now instruct agents, via `AGENTS.md`, to leave their changes unstaged and
 uncommitted unless I explicitly ask them to do otherwise.
 
 They _mostly_ do as they're told.
+
+As a second line of defense, I've configured Claude Code to refuse to run
+`git add`, `git commit`, and `git push`. That's better than asking nicely, but
+it works by matching the text of the command, and there's more than one way to
+write a Git command.
 
 I'm prepared to live with this arrangement on my pet projects, where it's easy
 enough to undo a local commit. On a commercial project, I'd want the restriction
