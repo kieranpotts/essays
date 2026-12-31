@@ -262,7 +262,7 @@ system in exactly the same way as I can changes to its program code. I get an
 audit trail for free, and the means to roll back a decision I've come to regret.
 
 Separately, I maintain a {link-skills}[library of general-purpose agent skills]
-for doing the work itself – specifying, designing, planning, coding, testing,
+for doing the work itself — specifying, designing, planning, coding, testing,
 reviewing, etc.
 
 One design decision I've made is to keep all these skills independent of one
@@ -380,7 +380,7 @@ myself.
 My collection of skills is gradually accumulating sensors of its own. There's a
 validator script that every skill has to pass.
 
-If I take this to its logical conclusion, I should write just two things by hand –
+If I take this to its logical conclusion, I should write just two things by hand —
 the guides and the sensors. Try not to write anything else! I still make small
 changes by hand following a review, but I treat each one as a hint that a guide
 or a sensor needs some work.
@@ -443,7 +443,7 @@ I have two quite distinct ways of working with AI coding agents.
 
 For the development of substantial new features, I'm very much _at the keyboard_.
 I'm in almost continuous conversation with an agent, trying out ideas, reviewing
-its work as it goes along and frequently changing my mind. I mostly use
+its work as it goes along, and frequently changing my mind. I mostly use
 {link-claude-code}[Claude Code] for this, in VS Code, Zed, or a terminal.
 
 Claude Code does rather a lot behind the scenes to manipulate the context. That
@@ -498,7 +498,7 @@ access to the frontier models.
 
 === Agent harnesses
 
-I've experimented with Codex CLI, Amp, Factory Droid, and OpenCode, amongst
+I've experimented with Codex CLI, Amp, Factory Droid, and OpenCode, among
 others. I used OpenCode a lot earlier in the summer and I think it's an
 excellent choice if you want something that works out of the box. I eventually
 settled on Pi because of the ease with which I could adapt it to my own ends.
