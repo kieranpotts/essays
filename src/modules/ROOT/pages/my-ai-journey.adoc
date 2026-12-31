@@ -418,10 +418,12 @@ arrangement for a commercial project I'm working on.
 
 I'm gradually experimenting with removing myself from individual steps in the
 process, putting myself back in again whenever the quality of the work
-deteriorates. Next on my to-do list is to put together a suite of
-xref:garden::ai-eval.adoc[evals] for my collection of skills. I'd like to be
-able to find out how well a new model performs on a representative sample of
-_my_ work.
+deteriorates.
+
+I've made a start on a suite of xref:garden::ai-eval.adoc[evals] for my
+collection of skills, beginning with the one that writes my commit messages.
+Next on my to-do list is to extend it to the rest. I'd like to be able to find
+out how well a new model performs on a representative sample of _my_ work.
 
 I've written up my current recommendations in
 xref:standards::061.adoc[TS-61, AI tools]. I expect to be making frequent
