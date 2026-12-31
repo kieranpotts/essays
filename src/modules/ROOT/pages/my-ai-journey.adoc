@@ -276,9 +276,10 @@ allows me to change Pi's job description, along with the model and tools it
 uses, by picking a role from a menu.
 
 Two more extensions, `tool-gate` and `command-gate`, prompt me for permission
-before allowing Pi to do things like modify a file, run anything but the most
-innocuous of commands, or read a file that looks like it might contain secrets.
-If nobody answers, they take that as a no.
+before allowing Pi to do things like modify a file, run an unfamiliar command,
+or read a file that looks like it might contain secrets. If nobody answers, they
+take that as a no. Read-only commands run without troubling me, so I'm asked
+less often and I'm more likely to read the question.
 
 But neither is a security boundary. They run in the same process as the agent.
 The real boundary is the devcontainer, which I'll come to later. The extensions
