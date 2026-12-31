@@ -367,11 +367,17 @@ when I'm working on several interdependent projects. The rest of my home
 directory isn't mounted, and there's no access to the host's Docker daemon,
 which would be tantamount to giving agents root access to the host.
 
+By my own test, the devcontainer has all three ingredients of the lethal
+trifecta: private data, exposure to untrusted content, and unrestricted access
+to the internet. I accept the risk because, when I'm at the keyboard, I am the
+control.
+
 One compromise I've made to accommodate my use of Git is that my SSH directory
 is mounted read-only in the container. Of course, a private key is every bit as
 useful to someone who's got read-only access to it! I use a dedicated key for
-GitHub and GitLab. My GPG signing key stays on the host. I wouldn't mount my SSH
-keys like this on a commercial project.
+GitHub and GitLab, but anything else in that directory is exposed, too. My GPG
+signing key stays on the host, though the container can ask the host to sign
+things with it. I wouldn't mount my SSH keys like this on a commercial project.
 
 === Portability
 
