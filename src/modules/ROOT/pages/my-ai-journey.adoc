@@ -205,9 +205,10 @@ model.
 No doubt the models will continue to improve. I'd still sooner design my systems
 so that I need to trust them less.
 
-== My workstation
+== In conversation
 
-I have two quite distinct ways of working with AI coding agents.
+I have three quite distinct ways of working with AI coding agents. What sets
+them apart is how closely I'm watching.
 
 For the development of substantial new features, I'm very much _at the keyboard_.
 I'm in almost continuous conversation with an agent, trying out ideas, reviewing
@@ -218,36 +219,16 @@ Claude Code does rather a lot behind the scenes to manipulate the context. That
 suits me well enough when I'm there to steer, but I find it makes a poor
 foundation for repeatable workflows.
 
-At the other extreme, there are lots of little incremental improvements I can
-make to my software, each of which I can describe quite precisely and leave an
-agent to get on with while I do something else. I'm finding the smaller language
-models I can run on my own workstation are particularly good for this sort of
-work.
+== In the next pane
+
+Then there are lots of little incremental improvements I can make to my
+software, each of which I can describe quite precisely and leave an agent to get
+on with while I do something else. I'm finding the smaller language models I can
+run on my own workstation are particularly good for this sort of work.
 
 For these jobs, I mostly use {link-pi}[Pi] in a terminal multiplexer. (I've been
 alternating between tmux, Zellij, and Herdr.) Often I'm working in the adjacent
 pane. I keep an eye on progress and always review the results.
-
-I've reorganized my entire personal workspace around Git worktrees. For each
-project, I have a bare clone of the repository and, alongside it, a separate
-working tree for each branch I have checked out. So I can give an agent a
-working copy of a project all to itself and carry on working on the same project
-myself, without us tripping over one another's feet.
-
-=== Devcontainer
-
-My development environment is one big devcontainer shared by all my personal
-projects. Agents run as an unprivileged user within the container. They have
-access to my whole workspace, which is rather handy when I'm working on several
-interdependent projects. The rest of my home directory isn't mounted, and
-there's no access to the host's Docker daemon, which would be tantamount to
-giving agents root access to the host.
-
-One compromise I've made to accommodate my use of Git is that my SSH directory
-is mounted read-only in the container. Of course, a private key is every bit as
-useful to someone who's got read-only access to it! I use a dedicated key for
-GitHub and GitLab. My GPG signing key stays on the host. I wouldn't mount my SSH
-keys like this on a commercial project.
 
 === Local models
 
@@ -279,7 +260,7 @@ machine. A large, vague one will defeat even the most capable. For the likes of
 architectural reviews and threat modeling, I find it's well worth paying for
 access to the frontier models.
 
-=== Agent harnesses
+=== Pi
 
 I've experimented with Codex CLI, Amp, Factory Droid, and OpenCode, among
 others. I used OpenCode a lot earlier in the summer and I think it's an
@@ -298,20 +279,6 @@ Most harnesses ask you to approve each action. Before long, you're pressing
 "`accept`" without reading the question. Pi's philosophy is that you should be
 protecting your system by running the agent in a container.
 
-I've invested a ridiculous amount of time in evaluating and customizing these
-tools. I expect that one of them will eventually emerge as the industry
-favorite, much as VS Code has among code editors. In the meantime, a model can be
-deprecated, repriced, or quietly degraded, and a harness can change direction or
-disappear altogether. So I've been careful to keep as much of my work as
-possible portable between them. I can take my skills, document templates, and
-technical standards with me when I change tools. Even my `CLAUDE.md` files are
-typically one-liners importing the contents of the corresponding `AGENTS.md`
-files.
-
-Claude Code is the exception I've made to this rule, since it ties me to one
-vendor's models. I can live with that because nearly everything I've built
-around it would carry over to another harness.
-
 I've written {link-pi-extensions}[a few extensions to Pi]. One, `role-switcher`,
 allows me to change Pi's job description by picking a role from a menu. Each
 role is defined in a Markdown file containing a system prompt and, optionally,
@@ -327,11 +294,11 @@ forgo the conveniences of pipes and redirects, too.
 When in doubt, both extensions ask. If nobody answers, they take that as a no.
 
 But neither is a security boundary. They run in the same process as the agent.
-The real boundary is the container. The extensions are useful to me when I'm
-sitting in front of the computer. They're of precious little use when I'm away
-from the computer.
+The real boundary is the devcontainer, which I'll come to later. The extensions
+are useful to me when I'm sitting in front of the computer. They're of precious
+little use when I'm away from the computer.
 
-=== Away from the keyboard
+== Away from the keyboard
 
 For genuinely xref:garden::away-from-keyboard.adoc[away-from-keyboard] work, I've
 been developing a separate harness around Pi, which I've called
@@ -399,7 +366,48 @@ third-party services to providers offering zero data retention, screen requests
 for known prompt injection patterns, and redact personal information. At present,
 only Genie uses the proxy. Claude Code talks directly to its provider.
 
-=== Experiments
+== What they have in common
+
+=== Worktrees
+
+I've reorganized my entire personal workspace around Git worktrees. For each
+project, I have a bare clone of the repository and, alongside it, a separate
+working tree for each branch I have checked out. So I can give an agent a
+working copy of a project all to itself and carry on working on the same project
+myself, without us tripping over one another's feet.
+
+=== Devcontainer
+
+Genie has containers of its own. Everything else runs in one big devcontainer
+shared by all my personal projects. Agents run as an unprivileged user within
+the container. They have access to my whole workspace, which is rather handy
+when I'm working on several interdependent projects. The rest of my home
+directory isn't mounted, and there's no access to the host's Docker daemon,
+which would be tantamount to giving agents root access to the host.
+
+One compromise I've made to accommodate my use of Git is that my SSH directory
+is mounted read-only in the container. Of course, a private key is every bit as
+useful to someone who's got read-only access to it! I use a dedicated key for
+GitHub and GitLab. My GPG signing key stays on the host. I wouldn't mount my SSH
+keys like this on a commercial project.
+
+=== Portability
+
+I've invested a ridiculous amount of time in evaluating and customizing these
+tools. I expect that one of them will eventually emerge as the industry
+favorite, much as VS Code has among code editors. In the meantime, a model can be
+deprecated, repriced, or quietly degraded, and a harness can change direction or
+disappear altogether. So I've been careful to keep as much of my work as
+possible portable between them. I can take my skills, document templates, and
+technical standards with me when I change tools. Even my `CLAUDE.md` files are
+typically one-liners importing the contents of the corresponding `AGENTS.md`
+files.
+
+Claude Code is the exception I've made to this rule, since it ties me to one
+vendor's models. I can live with that because nearly everything I've built
+around it would carry over to another harness.
+
+== Experiments
 
 I've dabbled in xref:garden::loop-engineering.adoc[loop engineering], too. I
 built a little workflow engine for running sequences of agent tasks interspersed
