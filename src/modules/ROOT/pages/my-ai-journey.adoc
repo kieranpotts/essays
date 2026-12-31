@@ -21,35 +21,30 @@ Kieran Potts, 22 November 2026
 :link-willison:      https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
 
 In 2026, AI coding xref:garden::agent.adoc[agents] turned my software
-development life cycle on its head. I continue to iterate on my new AI-assisted
+development life cycle (SDLC) on its head. I'm still refining my AI-assisted
 ways of working, and my SDLC will surely continue to evolve in 2027 and beyond.
 I intend this to be the first in a regular — perhaps annual — series of
-snapshots of my changing approach to software development at this turning point
-of this paradigm shift.
-
-This last 12 months, the methods and tools I use to produce software have almost
-completely changed. And yet, for all the upheaval, the core principles of
-software engineering still hold true. Have things really changed so
-fundamentally? I'm not so sure.
+snapshots of my changing approach to software development as this paradigm
+shift unfolds.
 
 The turning point for me was the release of Claude Opus 4.5 in November 2025.
-Since then, when I really started to appreciate the power of this new category
-of tool, I've invested a huge amount of my time experimenting with how much
-of my work, and what categories of task, I can delegate to AI agents, and how
-best to get consistently good results from them.
+That's when I really started to appreciate the power of this new category of
+development tool. Since then, I've spent a huge amount of time experimenting to
+see how much of my work I can delegate to AI agents, which types of task I can
+hand over, and how best to get consistently good results from the "genies".
 
 It's been great fun. I read a lot of posts on Reddit by software developers who
-are feeling burned out by their employers' drives to adopt AI tooling. My own
-experience, particularly working on my pet projects, has been that it's
-rekindled my love of computer programming. For one thing, I can get up to speed
-in unfamiliar problem domains and find my way around large, unfamiliar codebases
-more quickly than I could previously. And it's a great way to learn a new
-programming language on the job. (I'm loving getting to know Kotlin at the
-moment.)
+are feeling burned out by pressure from their employers to adopt AI tools.
+For me, working with AI agents has rekindled my love of computer programming.
+For one thing, I can get up to speed in unfamiliar problem domains and find my
+way around large, unfamiliar codebases more quickly than I could previously.
 
-But the thing that's given me most pleasure, and which I hadn't anticipated at
-all, is that, even when I'm working on my own, I have someone to bounce ideas off.
-Computer programming can be quite a lonely occupation.
+And it's a great way to learn a new programming language on the job. I'm loving
+getting to know Kotlin a bit better, at the moment.
+
+But what's given me the most pleasure — something I hadn't anticipated at
+all — is having "someone" to bounce ideas off even when I'm working on my own.
+Computer programming can be quite a lonely occupation. Not any more.
 
 == How do you know it works?
 
