@@ -380,9 +380,14 @@ than prayers.
 
 This brings me to a more general principle: never trust an agent.
 
-I don't mean to sound cynical. It's just that an instruction in a prompt is only
-a request. The model may misread it, forget it as the context window fills up,
-or reason its way around it. A permission enforced by the environment is a fact.
+I don't mean to sound cynical. It's just that I'd like my software to be
+reliable, and I'm building it with something that isn't.
+
+=== Asking and enforcing
+
+An instruction in a prompt is only a request. The model may misread it, forget
+it as the context window fills up, or reason its way around it. A permission
+enforced by the environment is a fact.
 
 The same goes for whatever good behavior has been trained into the model. It's
 been learned, not hard-coded, so it holds most of the time. For a great many
@@ -390,13 +395,49 @@ purposes, that isn't good enough.
 
 So I don't give my agents full autonomy. I want them working inside
 xref:garden::guardrail.adoc[guardrails] built from ordinary, deterministic
-program code. The reliable part of the system is the part that _isn't_ the
-model.
+program code. Some of these prevent an agent from doing something in the first
+place. It can't leak a file that it has no means of reading. Others, such as
+type checkers and test suites, catch its mistakes afterward. Either way, the
+reliable part of the system is the part that _isn't_ the model.
+
+=== Taking its word for it
+
+I'm just as wary of what an agent tells me about its own work. A language model
+sounds every bit as sure of itself when it's
+xref:garden::hallucination.adoc[making things up] as when it's right. Even if I
+ask it why it did something, the answer is only a plausible explanation, put
+together after the event.
+
+So I want evidence. My coding agents run the tests as they go along, but I don't
+rely on them to tell me that everything passed. A script runs the tests again
+before the code goes to review.
+
+The review itself is well worth having, but when it's done by another agent,
+it's still only an opinion. A model can read some code and conclude that it
+looks right. It's also inclined to approve of code that looks like something it
+might have written itself. Without a few checks that actually run the software,
+I could easily end up with a xref:garden::nodding-loop.adoc[nodding loop], in
+which one agent makes a mistake and the next one nods it through.
 
 I don't even trust the frontier models, such as GPT-6.3 Astra and Claude Opus
 5.6. They still make mistakes, and they tend to produce needlessly verbose
 output. They'll write tests for code paths rather than
-xref:garden::use-case.adoc[use cases], for example.
+xref:garden::use-case.adoc[use cases], for example. Tests like that can all pass
+while the software does entirely the wrong thing, so I need to read the tests as
+carefully as the code.
+
+=== How much rope to give it
+
+How closely I keep an eye on an agent depends on how much harm it could do, and
+how easily I could undo it. If it's writing a throwaway prototype in a
+container, I'm happy to leave it to it. If it's changing the way an application
+handles people's personal data, I want to go through every line.
+
+When an agent does let me down, it's tempting to blame the model. But often
+there's something I could have done differently. Perhaps my instructions were
+vague, or the context was full of irrelevant details, or there was no check in
+place to catch that particular mistake. I can't fix the model, but I can fix all
+of those.
 
 No doubt the models will continue to improve. I'd still sooner design my systems
 so that I need to trust them less.
