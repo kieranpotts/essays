@@ -519,6 +519,20 @@ For these jobs, I mostly use {link-pi}[Pi] in a terminal multiplexer. (I've been
 alternating between tmux, Zellij, and Herdr.) I'm often working in the adjacent
 pane, so I can keep an eye on progress, and I always review the results.
 
+=== Small jobs
+
+A job is a good candidate for this treatment if I can explain what I want in a
+sentence or two, and if I'll be able to tell fairly quickly whether I've got it.
+It might be a bug with a known cause, or a bit of tidying up. A single step from
+a delivery plan is ideal, because all the hard thinking has been done already.
+
+If my prompt starts turning into an essay, that's usually a sign that I haven't
+thought the job through. It needs a conversation first.
+
+I don't follow the agent's every move, as I would in conversation. But I'm there
+if it needs my permission to do something, and if I glance across and see that
+it's got the wrong end of the stick, I can stop it before it's gone too far.
+
 === Pi
 
 I tried several other harnesses, OpenCode among them, before settling on Pi,
@@ -526,25 +540,43 @@ because it was so easy to adapt to my own ends.
 
 Pi is closer to a framework for building your own harness than to a finished
 product. Its system prompt is under 1,000 tokens, a fraction of the size of
-Claude Code's, and I can replace it entirely if I want to. By design, there are
-no subagents, no plan mode, and no to-do list. If I want any of these things, I
-can install a third-party package or ask a capable model to write me an
-extension.
+Claude Code's, and I can replace it entirely if I want to. That leaves more of
+the context window for the job in hand, which matters a great deal with a small
+model.
+
+By design, there are no subagents, no plan mode, and no to-do list. If I want
+any of these things, I can install a third-party package or ask a capable model
+to write me an extension.
 
 Nor does Pi have any security controls out of the box. This, too, is deliberate.
 Most harnesses ask you to approve each action, and before long you're pressing
 "`accept`" without reading the question. Pi's philosophy is that you should
 protect your system by running the agent in a container.
 
-I've written {link-pi-extensions}[a few extensions to Pi]. One, `role-switcher`,
-allows me to change Pi's job description, along with the model and tools it
-uses, by picking a role from a menu.
+=== My extensions
+
+I've written {link-pi-extensions}[a few extensions to Pi]. The first was just
+for fun. While the agent is busy, Pi no longer tells me that it's "`Working`".
+It tells me that it's "`Pickling penguins`" or "`Flambéing the singularity`".
+
+The others have rather more to recommend them. Out of the box, Pi thinks it's an
+expert coding assistant. Ask it for a specification, and it's liable to give you
+an implementation plan. Ask it to review some code, and it'll rewrite the code.
+My `role-switcher` extension allows me to change Pi's job description, along
+with the model and tools it uses, by picking a role from a menu.
+
+I did say that I don't bother giving my agents job titles, and I'll admit that
+these roles come with them. But the most useful thing about my code reviewer is
+that it doesn't have any tools for editing files. It couldn't rewrite my code if
+it wanted to.
 
 Two more extensions, `tool-gate` and `command-gate`, prompt me for permission
 before allowing Pi to do things like modify a file, run an unfamiliar command,
 or read a file that looks like it might contain secrets. If nobody answers, they
-take that as a no. Read-only commands run without troubling me, so I'm asked
-less often and I'm more likely to read the question when it comes.
+take that as a no. Commands can't be chained together, either, so there's no
+hiding a harmful one behind a harmless one. Read-only commands run without
+troubling me, so I'm asked less often and I'm more likely to read the question
+when it comes.
 
 But neither is a security boundary. They run in the same process as the agent.
 The real boundary is the devcontainer, which I'll come to later. The extensions
