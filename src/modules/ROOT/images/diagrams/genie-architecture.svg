@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="480px" height="543px" viewBox="-0.5 -0.5 480 543">
-    <title>Pi runs in a hardened container on an internal network, reaching the project's files only through an MCP gateway and a filesystem server, and reaching models only through a model proxy on the host, which holds the API keys</title>
+    <title>Pi runs in a hardened container on an internal network, reaching the project's files only through an MCP gateway and a filesystem server, and reaching models only through a model proxy on the host</title>
     <g>
         <rect x="1" y="1" width="478" height="346" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 4"/>
         <text x="240" y="21" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Internal Network, No Internet</text>
@@ -38,7 +38,7 @@
         <rect x="293" y="397" width="166" height="52" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2"/>
         <text x="376" y="423" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">
             <tspan x="376" dy="-8">Model Proxy</tspan>
-            <tspan x="376" dy="16">Holds the API Keys</tspan>
+            <tspan x="376" dy="16">on the Host</tspan>
         </text>
         <path d="M 376 449 L 376 481" fill="none" stroke="currentColor" stroke-width="2"/>
         <path d="M 376 489 L 371 479 L 381 479 Z" fill="currentColor" stroke="none"/>

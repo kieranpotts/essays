@@ -29,7 +29,9 @@ We're all still working out what the new SDLC looks like. Certainly, the one I
 follow for my personal projects, which I describe here, is very different from
 the ones we followed on my two most recent client projects. On both, working
 with Claude was very much an interactive process, with a
-xref:garden::human-in-the-loop.adoc[human in the loop] at every turn.
+xref:garden::human-in-the-loop.adoc[human in the loop] at every turn. On my own
+projects, once I've worked out what to build and how, I step back and check the
+work between one step and the next.
 
 The turning point for me was the release of Claude Opus 4.5 in November 2025.
 That's when I really started to appreciate the power of this new category of
@@ -79,6 +81,9 @@ the plan, one agent writes the code and its tests, and another reviews them.
 
 image::diagrams/agent-workflow.svg[opts=inline]
 
+I'm heavily involved in the early steps, which usually take a good deal of
+conversation. After that, the agents mostly get on with it by themselves.
+
 === One agent, one job
 
 There's nothing special about the agents themselves. Underneath, it may well be
@@ -88,10 +93,9 @@ instructions for doing one particular job.
 
 I maintain a {link-skills}[library of these skills], with 27 in it so far. Some
 cover the main steps in the cycle. Others are for jobs that crop up from time to
-time, such as diagnosing a bug, running a threat modeling workshop, or writing a
-bit of throwaway code to settle a design question. I've deliberately kept them
-independent of one another. The design skill, for example, has no knowledge of
-the planning skill.
+time, such as diagnosing a bug or running a threat modeling workshop. I've
+deliberately kept them independent of one another. The design skill, for
+example, has no knowledge of the planning skill.
 
 I don't bother telling an agent that it's a skeptical staff engineer. The
 evidence that this sort of thing helps is pretty thin. I'd rather spell out what
@@ -103,14 +107,13 @@ agent mustn't make architectural decisions. The coding agent implements one step
 of the plan, and if it comes across an unrelated bug along the way, it's
 supposed to report it and leave it alone.
 
-Most of my agents are told not to ask me questions, either. If the specification
-is missing something that the design depends on, I want the design agent to down
-tools and tell me, not make something up and press on. A few skills are
-deliberately interactive. One interviews me about what I want to build, and
-another picks holes in a draft design, one question at a time.
+Most of my agents are told not to ask me questions, either. If they're missing
+something essential, I want them to down tools and tell me, not make something
+up and press on. The exceptions are a few skills that interview me, which I'll
+come to later.
 
-Not every step needs an agent. The skills are for work that calls for some
-judgment. Running the tests and integrating the changes are jobs for a script.
+The skills are for work that calls for some judgment. Running the tests and
+integrating the changes are jobs for a script.
 
 === A clean slate
 
@@ -127,18 +130,12 @@ commands it's run, and all the ideas we tried and gave up on.
 The longer this goes on, the harder it is for the model to pick out the bits
 that matter. This is known as xref:garden::context-rot.adoc[context rot], and
 it's easily mistaken for disobedience. The agent forgets a constraint I gave it
-an hour ago, or goes back to an approach we'd already ruled out. Eventually, the
-harness has to xref:garden::context-compaction.adoc[summarize the conversation]
-to make room for more of it, and an important detail may be lost in the process.
+an hour ago, or goes back to an approach we'd already ruled out.
 
-An agent with only one job to do is much less likely to get into this state. By
-the time the coding agent gets to work, all the arguments about requirements and
-design are over. It has one small step to implement, and very little in its
-context to distract it.
-
-It can work out cheaper, too. Each new agent has to read some of the same
-documents again, but it isn't dragging the entire history of the change behind
-it on every turn.
+An agent with only one job to do is much less likely to get into this state. It
+can work out cheaper, too. Each new agent has to read some of the same documents
+again, but it isn't dragging the entire history of the change behind it on every
+turn.
 
 === Crossing the seams
 
@@ -151,11 +148,9 @@ I'd ruled out a particular approach an hour earlier, say, I could generally
 remember why. It might never occur to me to write it down.
 
 Now I have to think about what each agent needs from the ones that went before
-it. The specification has to state the requirements as acceptance criteria that
-can be tested. The decision record has to explain which design we chose, what
-the alternatives were, and why we rejected them. Each step in the delivery plan
-has to come with a test to run, or something else to check, so the coding agent
-can tell whether it's finished.
+it. The decision record, for example, has to explain what the alternatives were
+and why we rejected them. Each step in the delivery plan has to come with some
+way for the coding agent to tell whether it's finished.
 
 It's easy to miss something. The agent that draws up the delivery plan has the
 requirements specification and the design to go on. But what if the order in
@@ -163,27 +158,21 @@ which we roll out the changes was the very reason for choosing one design over
 another? I'd better make sure we've said as much in the decision record, and
 that the planning agent knows to read it.
 
-These seams are also where I get to step in. I can read a specification and put
-it right before a design, a plan, and a load of code have been built on top of
-it. And if an agent makes a hash of a job, I can throw away its work and run
-that one step again from the same inputs.
+These seams are also where I step in. I can put a specification right before a
+design, a plan, and a load of code have been built on top of it. And if an agent
+makes a hash of a job, I can throw away its work and run that one step again.
 
 === A fresh pair of eyes
 
 Sometimes I'm quite glad the next agent knows so little about what went on in
-the previous session.
+the previous session. Ask an agent to review code that it's just written, and
+it's liable to defend the decisions it's already made.
 
-An agent that's just written some code still has in its context all the reasons
-for writing it that way. Ask it to review its own work, and it's liable to
-defend the decisions it's already made.
-
-So I rather like the idea of an agent coming to a code review fresh. It can read
+I rather like the idea of an agent coming to a code review fresh. It can read
 the decisions we wrote down, but it's missed all the chat that talked us into
-writing the code that way in the first place. I have it find out what the change
-is supposed to do before it looks at the code. Then it checks the code against
-the specification and my technical standards. It isn't allowed to fix anything
-it finds, because once a reviewer starts editing the code, it's no longer
-independent.
+writing the code that way in the first place. It checks the code against the
+specification and my technical standards, but it isn't allowed to fix anything
+it finds. Once a reviewer starts editing the code, it's no longer independent.
 
 == Documentation
 
@@ -203,9 +192,7 @@ particular piece of work? Where can it go to find out more?
 
 In my experience, much of what goes by the name of
 xref:garden::context-engineering.adoc[context engineering] boils down to good
-documentation. Nearly every step in my process begins with an agent reading what
-earlier agents wrote down. If something isn't in the documentation, then as far
-as the next agent is concerned, it never happened.
+documentation.
 
 === Write everything down
 
@@ -215,26 +202,23 @@ we turned down, the order in which we intend to do the work, and the risks we've
 chosen to live with.
 
 I've been developing a collection of template Git repositories to keep all this
-in. There are seven of them so far. Three look at the system as it is today,
-covering its requirements, its architecture, and its security and privacy risks.
-Two look ahead, to what we might build next and the order in which we'll deliver
-it. The other two are archives, one of technical decisions and the other of
-architecture audits.
+in. There are seven of them so far, covering product ideas, requirements,
+technical decisions, architecture, delivery plans, architecture audits, and
+security and privacy risks.
 
 Each type of document has its own lifecycle. A proposal to change the
 requirements, for example, moves from draft to proposed to accepted to released.
 The templates come bundled with little agent skills for managing these
 transitions.
 
-This may sound like an awful lot of paperwork for a personal project. It would
-be, if I had to write it all myself. But in this way of working, the documents
-_are_ the work. The design agent hasn't finished its job until it's written a
-decision record. My part is to read it, argue with it, and put it right.
+This may sound like an awful lot of paperwork for a personal project. But in
+this way of working, the documents _are_ the work. The design agent hasn't
+finished its job until it's written a decision record. My part is to read it,
+argue with it, and put it right.
 
 The document outlives the session that produced it. I might hand a design to a
 planning agent six weeks later, using a different model in a different tool. Or
 I might decide, having read the design, to knock the whole idea on the head.
-Even then, I'd want to keep a record of why.
 
 === Keep it on disk
 
@@ -260,9 +244,8 @@ where the next agent will look.
 
 === Decisions as context
 
-When I wrote about decision logs in 2024, I was thinking of people who might
-want to look back and find out why something was done. Now they're also
-xref:garden::context.adoc[context] for the next decision.
+A record of past decisions is valuable xref:garden::context.adoc[context] for
+the next one.
 
 Show an agent some unfamiliar code and it'll soon work out what the code does.
 What it can't tell is whether that odd-looking function is a mistake or a
@@ -272,7 +255,6 @@ turning it down.
 
 Give it the decision log, and it can pick up the argument where we left off. It
 might even spot that our reasons no longer hold, which is more useful still.
-Each decision we record gives the next agent a little more to go on.
 
 The other documents help in much the same way. The last architecture audit can
 tell a design agent where the weak spots are, and the risk register can tell it
@@ -286,46 +268,37 @@ instructions for building and testing the software, and links to the relevant
 technical standards, with notes on when to refer to each. The agent starts from
 there and looks up the rest as it needs it.
 
-All this depends on the documentation being right. A person who comes across an
-out-of-date document may well smell a rat. An agent is more likely to take it at
-its word. So in my templates, the main branch of the design docs describes
-what's running in production, and a change to them isn't merged until the
-corresponding code is live. There's also a skill for comparing the design docs
-with the real system, to find out where the two have drifted apart.
+All this depends on the documentation being right. An agent that comes across an
+out-of-date document is likely to take it at its word. So in my templates, a
+change to the design docs isn't merged until the corresponding code is live.
+There's also a skill for finding out where the design docs and the real system
+have drifted apart.
 
 == Version control
 
 If I could offer just one practical tip to anyone getting started with coding
-agents, it would be to prevent them from committing their changes to version
-control.
+agents, it would be to prevent them from committing changes to version control
+of their own accord.
 
 A commit is the point at which an agent's work becomes mine. I want to be the
-one who decides what goes into it.
+one who decides when that happens, and what goes into it.
 
 === Clean in, dirty out
 
 I want the end result of an agent's work to be a dirty working tree. I can then
 review the diff at my leisure, discard some of the changes, make some more of my
 own, and decide how best to organize what's left into a series of commits, each
-with an explanation of why the change was made. The commit log is documentation,
-too, and the next agent may well read it.
+with an explanation of why the change was made.
 
-I want the agent to start with a clean working tree, as well. If there are any
+I want the agent to start with a clean working tree, too. If there are any
 uncommitted changes lying around, nearly all my skills tell the agent to stop
-and let me know. It mustn't stash them, commit them, or throw them away to get
-around the problem. So when the job's done, I know that everything in the diff
-is the agent's doing. If I don't like it, I can discard the lot without losing
-any work of my own.
-
-This has a useful side effect. The next agent won't start work in that tree
-until I've dealt with whatever the last one left behind, so I can't put off the
-review for long.
+and let me know. So when the job's done, everything in the diff is the agent's
+doing, and I can discard the lot without losing any work of my own.
 
 === Reading the diff
 
 None of this does any good unless I actually read the diff. That's another
-reason for working in small steps. My planning skill aims for steps that can
-each be reviewed in less than half an hour.
+reason for working in small steps.
 
 I look especially carefully at changes to package manifests and lockfiles.
 Language models have a habit of inventing plausible names for packages that
@@ -350,8 +323,13 @@ script to do them for me. I have a whole suite of {link-gitex}[Git extensions]
 for this sort of thing.
 
 Commit messages are the exception, because no script can write a good one. I
-have a skill for that. I choose which changes to stage, and the agent writes the
-message and makes the commit. It's a small enough job for a small, fast model.
+have a skill for that. I choose which changes to stage, and only then do I ask
+an agent to write the message and make the commit. It's a small enough job for a
+small, fast model.
+
+One other skill commits its changes, and pushes them, too. It deals with the
+review comments on a pull request. But that's on a branch that's still under
+review, and it's up to me whether it gets merged.
 
 === Enforcing the rule
 
@@ -395,27 +373,20 @@ purposes, that isn't good enough.
 
 So I don't give my agents full autonomy. I want them working inside
 xref:garden::guardrail.adoc[guardrails] built from ordinary, deterministic
-program code. Some of these prevent an agent from doing something in the first
-place. It can't leak a file that it has no means of reading. Others, such as
-type checkers and test suites, catch its mistakes afterward. Either way, the
-reliable part of the system is the part that _isn't_ the model.
+program code. Some prevent an agent from doing something in the first place.
+Others, such as type checkers and test suites, catch its mistakes afterward.
+Either way, the reliable part of the system is the part that _isn't_ the model.
 
 === Taking its word for it
 
 I'm just as wary of what an agent tells me about its own work. A language model
 sounds every bit as sure of itself when it's
-xref:garden::hallucination.adoc[making things up] as when it's right. Even if I
-ask it why it did something, the answer is only a plausible explanation, put
-together after the event.
-
-So I want evidence. My coding agents run the tests as they go along, but I don't
-rely on them to tell me that everything passed. A script runs the tests again
-before the code goes to review.
+xref:garden::hallucination.adoc[making things up] as when it's right. My coding
+agents run the tests as they go along, but a script runs them again before the
+code goes to review.
 
 The review itself is well worth having, but when it's done by another agent,
-it's still only an opinion. A model can read some code and conclude that it
-looks right. It's also inclined to approve of code that looks like something it
-might have written itself. Without a few checks that actually run the software,
+it's still only an opinion. Without a few checks that actually run the software,
 I could easily end up with a xref:garden::nodding-loop.adoc[nodding loop], in
 which one agent makes a mistake and the next one nods it through.
 
@@ -433,28 +404,28 @@ how easily I could undo it. If it's writing a throwaway prototype in a
 container, I'm happy to leave it to it. If it's changing the way an application
 handles people's personal data, I want to go through every line.
 
-When an agent does let me down, it's tempting to blame the model. But often
-there's something I could have done differently. Perhaps my instructions were
-vague, or the context was full of irrelevant details, or there was no check in
-place to catch that particular mistake. I can't fix the model, but I can fix all
-of those.
-
 No doubt the models will continue to improve. I'd still sooner design my systems
 so that I need to trust them less.
 
-== In conversation
+== Three ways of working
 
 I have three distinct ways of working with AI coding agents. What sets them
 apart is how closely I'm watching.
 
-When I'm developing a substantial new feature, I'm very much _at the keyboard_.
-I'm in almost continuous conversation with an agent, trying out ideas, reviewing
-its work as it goes along, and frequently changing my mind.
+Which one I choose depends largely on how far along the work is. Requirements
+and design call for a conversation. Once there's a delivery plan, I can hand
+over most of the remaining steps to an agent in the next pane, or leave an agent
+to work on them while I'm away from the keyboard.
 
-This may seem at odds with what I said earlier about one-shot prompts and fresh
-sessions. But a one-shot prompt is only any use once I know what I want, and
-when I'm starting on something new, I often don't. Talking it through is how I
-find out.
+== In conversation
+
+When I'm working out what a substantial new feature should do, and how to design
+it, I'm very much _at the keyboard_. I'm in almost continuous conversation with
+an agent, trying out ideas, reviewing its work as it goes along, and frequently
+changing my mind.
+
+A one-shot prompt is only any use once I know what I want, and when I'm starting
+on something new, I often don't. Talking it through is how I find out.
 
 === Being interviewed
 
@@ -467,32 +438,23 @@ questions, one at a time, and it's told to push back if my answers are vague or
 contradict something I said earlier.
 
 The one for working out requirements wants an example of every business rule I
-come up with, and a counterexample, too. If I get ahead of myself and start
-describing a solution, it steers me back to the problem.
-
-The one for refining a design goes through my draft, looking for anything I've
-left undecided. It suggests an answer to each of its own questions, so I need
-only agree or explain why not. It also checks what I tell it against the code,
-which doesn't always work the way I think it does.
+come up with, and a counterexample, too. The one for refining a design looks for
+anything I've left undecided, and suggests an answer to each of its own
+questions, so I need only agree or explain why not. It also checks what I tell
+it against the code, which doesn't always work the way I think it does.
 
 I said that working with an agent was like having a rubber duck that talks back.
 This one argues.
 
 === Knowing when to stop
 
-A long, meandering conversation is exactly where
-xref:garden::context-rot.adoc[context rot] sets in. So I don't want to leave it
-until the end of the session to write up what we've agreed. When we're working
-on a design, the agent updates the draft each time we settle something. If the
-session goes off the rails, I haven't lost much.
+A long, meandering conversation is exactly where context rot sets in, so I don't
+want to leave it until the end of the session to write up what we've agreed.
+When we're working on a design, the agent updates the draft each time we settle
+something.
 
-If I have to break off halfway through a job, I have another skill for writing a
-handover note. It tells the next agent what's been done, what's left to do, and
-which dead ends to avoid.
-
-Once the big questions are settled, the conversation has served its purpose. I
-can close the session and leave the next step to an agent that works from the
-documents.
+Once the big questions are settled, I can close the session and leave the next
+step to an agent that works from the documents.
 
 === Claude Code
 
@@ -524,14 +486,14 @@ pane, so I can keep an eye on progress, and I always review the results.
 A job is a good candidate for this treatment if I can explain what I want in a
 sentence or two, and if I'll be able to tell fairly quickly whether I've got it.
 It might be a bug with a known cause, or a bit of tidying up. A single step from
-a delivery plan is ideal, because all the hard thinking has been done already.
+a delivery plan is ideal.
 
 If my prompt starts turning into an essay, that's usually a sign that I haven't
 thought the job through. It needs a conversation first.
 
-I don't follow the agent's every move, as I would in conversation. But I'm there
-if it needs my permission to do something, and if I glance across and see that
-it's got the wrong end of the stick, I can stop it before it's gone too far.
+I don't follow the agent's every move, as I would in conversation. But if I
+glance across and see that it's got the wrong end of the stick, I can stop it
+before it's gone too far.
 
 === Pi
 
@@ -573,10 +535,14 @@ it wanted to.
 Two more extensions, `tool-gate` and `command-gate`, prompt me for permission
 before allowing Pi to do things like modify a file, run an unfamiliar command,
 or read a file that looks like it might contain secrets. If nobody answers, they
-take that as a no. Commands can't be chained together, either, so there's no
-hiding a harmful one behind a harmless one. Read-only commands run without
-troubling me, so I'm asked less often and I'm more likely to read the question
-when it comes.
+take that as a no. Read-only commands run without troubling me, so I'm asked
+less often and I'm more likely to read the question when it comes.
+
+I let Claude Code edit files without asking, so it may seem odd to make Pi ask
+first. But in conversation, I see each change as it's made. When Pi is working
+in the next pane, I might not look up for several minutes. The less closely I'm
+watching, the more I want to be asked, even if it means being interrupted more
+often than I'd like.
 
 But neither is a security boundary. They run in the same process as the agent.
 The real boundary is the devcontainer, which I'll come to later. The extensions
@@ -596,12 +562,9 @@ pick whichever answer seems most likely and carry on. Everything it does from
 then on is built on that guess. I could come back to several hours' work, all of
 it perfectly consistent and all of it wrong.
 
-So I have to put the effort in beforehand. The jobs I can leave an agent to do
-on its own are the ones where the difficult questions have already been
-answered, and the answers written down.
-
-It's also why most of my skills tell the agent to give up if it's missing
-something essential. I'd much sooner come back to a note explaining why the job
+So the jobs I can leave an agent to do on its own are the ones where the
+difficult questions have already been answered, and the answers written down. If
+they haven't been, I'd much sooner come back to a note explaining why the job
 hasn't been done than to a job that's been done on a false assumption.
 
 === Nobody to stop it
@@ -623,8 +586,8 @@ xref:garden::lethal-trifecta.adoc[break the trifecta], by removing any one of
 the three ingredients, and this particular attack no longer works.
 
 In Genie, I've taken away the agent's ability to browse the web and run
-arbitrary commands. When I'm at the keyboard, I am the control. When I'm not,
-the agent gets no route to the outside world.
+arbitrary commands. When I'm in conversation with an agent, I am the control.
+When I'm away, the agent gets no route to the outside world.
 
 === Inside Genie
 
@@ -648,10 +611,9 @@ cloud-hosted model, whatever the agent reads goes to that model's provider.
 
 What Genie doesn't do is ask for my approval. The agent modifies files without
 prompting me, because a prompt with nobody there to answer it is theater, not a
-control. Instead, one Pi extension flatly refuses to open any file with a name
-that suggests it contains secrets, and it blanks out anything that looks like an
-API key in the files that the agent does read. Another keeps a log of every file
-the agent reads or changes. The log has to stand in for my attention.
+control. Instead, one Pi extension refuses to open files that look like they
+contain secrets, and another keeps a log of every file the agent reads or
+changes. The log has to stand in for my attention.
 
 From my point of view, Genie is just another command-line program. I pass it a
 prompt and it writes its response to standard output, so I can incorporate it
@@ -678,8 +640,7 @@ present, only Genie uses the proxy. Claude Code talks directly to its provider.
 
 However closely I'm watching, I want my agents to have somewhere to work where
 they won't get in my way, or in one another's, and where there's a limit to the
-damage they can do. And I don't want to have to start all over again every time
-I change my mind about which tools to use.
+damage they can do.
 
 === Worktrees
 
@@ -688,10 +649,6 @@ project, I have a bare clone of the repository and, alongside it, a separate
 working tree for each branch I have checked out. So I can give an agent a
 working copy of a project all to itself and carry on working on the same project
 myself, without us tripping over each other.
-
-It's this that allows me to try out two designs at once, with an agent working
-on each. If I don't like one of them, I can delete the whole directory and its
-branch, and that's the end of it.
 
 In theory, I could have any number of agents on the go at the same time. In
 practice, I still have to review everything they produce, and there's only one
@@ -703,9 +660,9 @@ Genie has containers of its own. Everything else runs in one big devcontainer
 shared by all my personal projects.
 
 Until October, each project had its own. That was about 40 configurations to
-maintain, and they'd started to drift apart. It was also a poor fit for the way
-I work now. Many of my projects depend on one another, and I want an agent to be
-able to follow a change from one to the next.
+maintain, and it was a poor fit for the way I work now. Many of my projects
+depend on one another, and I want an agent to be able to follow a change from
+one to the next.
 
 Agents run as an unprivileged user within the container. They have access to my
 whole workspace, but the rest of my home directory isn't mounted. Nor is there
@@ -719,8 +676,10 @@ control.
 
 By my own test, the devcontainer has all three ingredients of the lethal
 trifecta: private data, exposure to untrusted content, and unrestricted access
-to the internet. I accept the risk because, when I'm at the keyboard, I am the
-control.
+to the internet. When I'm in conversation with an agent, I'm there to notice if
+something's amiss. That's a much weaker argument for an agent in the next pane,
+which could do a fair bit of harm before I looked up. On my personal projects,
+it's a risk I'm prepared to take.
 
 One compromise I've made to accommodate my use of Git is that my SSH directory
 is mounted read-only in the container. Of course, a private key is every bit as
