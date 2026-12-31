@@ -66,30 +66,31 @@ I spent a few months over the summer redesigning my SDLC from scratch. I worked
 it all out while developing a real piece of software, one of my own personal
 projects.
 
-I still work in small increments. And for each one I still go through a full
-cycle of requirements specification, design, delivery planning, and then small
-loops of incremental construction, testing, review, and integration.
+I still work on one small change at a time. And for each one I still go through
+a full cycle of requirements specification, design, delivery planning, and then
+small loops of incremental construction, testing, review, and integration.
 
 When I did all this myself, I could flit back and forth between design and
 coding without giving much thought to where one ended and the other began. If
 I'd ruled out a particular approach an hour earlier, say, I could generally
 remember why. It might never occur to me to write it down.
 
-These days I start a fresh agent session for each job. I use a single skill as
-a one-shot prompt. The agent reads what it needs from disk, does the job, and
+These days, for most jobs, I start a fresh agent session. I use a single skill
+as a one-shot prompt. The agent reads what it needs from disk, does the job, and
 writes the result back to disk. That's the end of the session.
 
 The agent that draws up the delivery plan, for example, has the requirements
 specification and the design to go on. But what if the order in which we roll
 out the changes was the very reason for choosing one design over another? I'd
-better make sure we've said as much in the design document.
+better make sure we've said as much in the decision record, and that the
+planning agent knows to read it.
 
 image::diagrams/agent-workflow.svg[opts=inline]
 
 Sometimes I'm quite glad the next agent knows so little about what went on in
 the previous session. I rather like the idea of an agent coming to a code
-review fresh, having missed all the arguments in favor of writing the code
-that way in the first place.
+review fresh. It can read the decisions we wrote down, but it's missed all the
+chat that talked us into writing the code that way in the first place.
 
 == Documentation
 

@@ -1,43 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="416" viewBox="0 0 400 416" role="img" aria-labelledby="workflow-title workflow-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="506" viewBox="0 0 320 506" role="img" aria-labelledby="workflow-title workflow-desc">
     <title id="workflow-title">How work passes from one agent session to the next</title>
-    <desc id="workflow-desc">The specification feeds into both design and planning. The design also feeds into planning. For each increment in the plan, an agent writes code and tests, the tests run, and another agent reviews the changes.</desc>
-    <defs>
-        <marker id="workflow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0 0 8 4 0 8Z" fill="currentColor"/>
-        </marker>
-    </defs>
-    <g fill="none" stroke="currentColor" stroke-width="1.5">
-        <g marker-end="url(#workflow-arrow)">
-            <path d="M119 44V81"/>
-            <path d="M119 124V161"/>
-            <path d="M119 204V241"/>
-            <path d="M119 284V321"/>
-            <path d="M119 364V377"/>
-            <path d="M119 64H16V184H44"/>
-            <path d="M192 396H376V264H194"/>
-        </g>
-        <g fill="currentColor" fill-opacity=".06">
-            <rect x="46" y="4" width="146" height="40" rx="6"/>
-            <rect x="46" y="84" width="146" height="40" rx="6"/>
-            <rect x="46" y="164" width="146" height="40" rx="6"/>
-            <rect x="46" y="244" width="146" height="40" rx="6"/>
-            <rect x="46" y="324" width="146" height="40" rx="6" stroke-dasharray="5 4" fill="none"/>
-            <rect x="46" y="380" width="146" height="32" rx="6"/>
-        </g>
-    </g>
-    <g fill="currentColor" font-family="inherit" font-size="17">
-        <g text-anchor="middle" font-weight="bold">
-            <text x="119" y="30">Specify</text>
-            <text x="119" y="110">Design</text>
-            <text x="119" y="190">Plan</text>
-            <text x="119" y="270">Code</text>
-            <text x="119" y="350" font-weight="normal">Run tests</text>
-            <text x="119" y="402">Review</text>
-        </g>
-        <text x="134" y="70">Requirements specification</text>
-        <text x="134" y="150">Design document</text>
-        <text x="134" y="230">Delivery plan</text>
-        <text x="134" y="310">Code and tests</text>
-        <text x="284" y="359" text-anchor="middle">Next increment</text>
+    <desc id="workflow-desc">The specification feeds into design, planning, and review. The design produces a decision record, which also feeds into planning. For each increment in the plan, an agent writes code and tests, the tests run, another agent reviews the changes against the specification, and the changes are integrated.</desc>
+    <g>
+        <rect x="41" y="1" width="140" height="40" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2"/>
+        <text x="111" y="21" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Specify</text>
+        <path d="M 111 41 L 111 77" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 111 85 L 106 75 L 116 75 Z" fill="currentColor" stroke="none"/>
+        <text x="178" y="63" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">
+            <tspan x="178" dy="-8">Requirements</tspan>
+            <tspan x="178" dy="16">Specification</tspan>
+        </text>
+        <rect x="41" y="85" width="140" height="40" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2"/>
+        <text x="111" y="105" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Design</text>
+        <path d="M 111 125 L 111 161" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 111 169 L 106 159 L 116 159 Z" fill="currentColor" stroke="none"/>
+        <text x="178" y="147" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Decision Record</text>
+        <rect x="41" y="169" width="140" height="40" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2"/>
+        <text x="111" y="189" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Plan</text>
+        <path d="M 111 209 L 111 245" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 111 253 L 106 243 L 116 243 Z" fill="currentColor" stroke="none"/>
+        <text x="178" y="231" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Delivery Plan</text>
+        <rect x="41" y="253" width="140" height="40" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2"/>
+        <text x="111" y="273" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Code</text>
+        <path d="M 111 293 L 111 329" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 111 337 L 106 327 L 116 327 Z" fill="currentColor" stroke="none"/>
+        <text x="178" y="315" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Code and Tests</text>
+        <rect x="41" y="337" width="140" height="40" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2" stroke-dasharray="2 4"/>
+        <text x="111" y="357" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Run Tests</text>
+        <path d="M 111 377 L 111 393" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 111 401 L 106 391 L 116 391 Z" fill="currentColor" stroke="none"/>
+        <rect x="41" y="401" width="140" height="40" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2"/>
+        <text x="111" y="421" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Review</text>
+        <path d="M 111 441 L 111 457" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 111 465 L 106 455 L 116 455 Z" fill="currentColor" stroke="none"/>
+        <rect x="41" y="465" width="140" height="40" fill="var(--base-page, #ffffff)" stroke="currentColor" stroke-width="2" stroke-dasharray="2 4"/>
+        <text x="111" y="485" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">Integrate</text>
+        <path d="M 111 63 L 11 63 L 11 421 L 33 421" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 41 421 L 31 416 L 31 426 Z" fill="currentColor" stroke="none"/>
+        <path d="M 11 189 L 33 189" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 41 189 L 31 184 L 31 194 Z" fill="currentColor" stroke="none"/>
+        <path d="M 181 485 L 309 485 L 309 273 L 189 273" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M 181 273 L 191 268 L 191 278 Z" fill="currentColor" stroke="none"/>
+        <text x="245" y="379" text-anchor="middle" dominant-baseline="central" font-size="14" font-family="inherit" font-weight="bold" fill="currentColor">
+            <tspan x="245" dy="-8">Next</tspan>
+            <tspan x="245" dy="16">Increment</tspan>
+        </text>
     </g>
 </svg>
