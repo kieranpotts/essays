@@ -676,6 +676,11 @@ present, only Genie uses the proxy. Claude Code talks directly to its provider.
 
 == What they have in common
 
+However closely I'm watching, I want my agents to have somewhere to work where
+they won't get in my way, or in one another's, and where there's a limit to the
+damage they can do. And I don't want to have to start all over again every time
+I change my mind about which tools to use.
+
 === Worktrees
 
 I've reorganized my entire personal workspace around Git worktrees. For each
@@ -684,14 +689,33 @@ working tree for each branch I have checked out. So I can give an agent a
 working copy of a project all to itself and carry on working on the same project
 myself, without us tripping over each other.
 
+It's this that allows me to try out two designs at once, with an agent working
+on each. If I don't like one of them, I can delete the whole directory and its
+branch, and that's the end of it.
+
+In theory, I could have any number of agents on the go at the same time. In
+practice, I still have to review everything they produce, and there's only one
+of me.
+
 === Devcontainer
 
 Genie has containers of its own. Everything else runs in one big devcontainer
-shared by all my personal projects. Agents run as an unprivileged user within
-the container. They have access to my whole workspace, which is rather handy
-when I'm working on several interdependent projects. The rest of my home
-directory isn't mounted, and there's no access to the host's Docker daemon,
-which would be tantamount to giving agents root access to the host.
+shared by all my personal projects.
+
+Until October, each project had its own. That was about 40 configurations to
+maintain, and they'd started to drift apart. It was also a poor fit for the way
+I work now. Many of my projects depend on one another, and I want an agent to be
+able to follow a change from one to the next.
+
+Agents run as an unprivileged user within the container. They have access to my
+whole workspace, but the rest of my home directory isn't mounted. Nor is there
+any access to the host's Docker daemon, which would be tantamount to giving
+agents root access to the host. A handful of my projects can't be built without
+Docker, so I have to run those builds myself, outside the container.
+
+What the container protects is my computer. It does nothing to stop an agent
+from making a mess of the projects inside it. For that, I'm relying on version
+control.
 
 By my own test, the devcontainer has all three ingredients of the lethal
 trifecta: private data, exposure to untrusted content, and unrestricted access
@@ -710,14 +734,17 @@ it. I wouldn't mount my SSH keys like this on a commercial project.
 I've invested a ridiculous amount of time in evaluating and customizing these
 tools. But a model can be deprecated, repriced, or quietly degraded, and a
 harness can change direction or disappear altogether. So I've been careful to
-keep as much of my work as possible portable between them. I can take my skills,
-document templates, and technical standards with me when I change tools. Even my
-`CLAUDE.md` files are typically one-liners importing the contents of the
-corresponding `AGENTS.md` files.
+keep as much of my work as possible portable between them.
 
-Claude Code is the exception to this rule, since it ties me to one vendor's
-models. I can live with that because nearly everything I've built around it
-would carry over to another harness.
+Most of it is just text. My document templates and technical standards don't
+depend on any particular tool. My skills are written to an open standard that
+Claude Code, Codex, and Pi all support, and I have a script to convert them for
+some of the tools that don't. Even my `CLAUDE.md` files are one-liners importing
+the contents of the corresponding `AGENTS.md` files.
+
+There are exceptions. My extensions to Pi are of no use to me in anything but
+Pi. And Claude Code ties me to one vendor's models. I can live with that because
+nearly everything I've built around it would carry over to another harness.
 
 == Models
 
