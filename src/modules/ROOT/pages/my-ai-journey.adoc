@@ -5,6 +5,7 @@ Kieran Potts, 31 December 2026
 :nofooter:
 
 :link-claude-code:   https://claude.com/claude-code
+:link-codex:         https://chatgpt.com/codex/
 :link-genie:         https://github.com/kieranpotts/genie
 :link-ollama:        https://ollama.com/
 :link-pi:            https://pi.dev/
@@ -225,30 +226,6 @@ For these jobs, I mostly use {link-pi}[Pi] in a terminal multiplexer. (I've been
 alternating between tmux, Zellij, and Herdr.) I'm often working in the adjacent
 pane, so I can keep an eye on progress, and I always review the results.
 
-=== Local models
-
-I use {link-ollama}[Ollama] to manage my collection of
-xref:garden::open-weight-model.adoc[open-weight models]. I can access both
-locally installed and cloud-hosted models via the same API on my workstation,
-which makes it very easy to chop and change models in Pi.
-
-My workstation has a single discrete AMD graphics card with 32 GB of video RAM.
-That has to accommodate both the model itself and the memory it consumes as the
-context window fills up. I've settled on a context window of 32,768 tokens for
-most of my local models. There's very little scope for offloading work to the
-CPU before the machine starts swapping.
-
-All this is a good incentive to keep the jobs small and be selective about what
-I put in the context window!
-
-My aim is to use the cheapest model that can reliably do a particular job. I
-make that choice for each step in the process, not for the project as a whole,
-and each of my skills has a note of the class of model I recommend for it. A
-small, well-specified job is within reach of a modest model running on my own
-machine. A large, vague one will defeat even the most capable. For the likes of
-architectural reviews and threat modeling, I find it well worth paying for
-access to the frontier models.
-
 === Pi
 
 I tried several other harnesses, OpenCode among them, before settling on Pi,
@@ -391,6 +368,46 @@ corresponding `AGENTS.md` files.
 Claude Code is the exception to this rule, since it ties me to one vendor's
 models. I can live with that because nearly everything I've built around it
 would carry over to another harness.
+
+== Models
+
+I'm still mostly using frontier models, which I access through subscription
+services. I switch between Claude Code, OpenAI's {link-codex}[Codex], and
+{link-ollama}[Ollama], which hosts open-weight models far too large for me to
+run myself. I usually have two active subscriptions at a time.
+
+My aim is to use the cheapest model that can reliably do a particular job. I
+make that choice for each step in the process, not for the project as a whole,
+and each of my skills has a note of the class of model I recommend for it. A
+small, well-specified job is within reach of a modest model running on my own
+machine. A large, vague one will defeat even the most capable. For the likes of
+architectural reviews and threat modeling, I find it well worth paying for
+access to the frontier models.
+
+=== Local models
+
+Increasingly, I'm using local models, too. I use Ollama to manage my collection
+of xref:garden::open-weight-model.adoc[open-weight models]. I can access both
+locally installed and cloud-hosted models via the same API on my workstation,
+which makes it very easy to chop and change models in Pi.
+
+My workstation has 32 GB of main memory and a single discrete AMD graphics card
+with 32 GB of video RAM. I run Ollama on ROCm, AMD's equivalent of Nvidia's
+CUDA. The video RAM has to accommodate both the model itself and the memory it
+consumes as the context window fills up. In practice, that gives me room for one
+xref:garden::quantization.adoc[quantized] model of around 30 billion parameters
+at a time. I've settled on a context window of 32,768 tokens for most of my
+local models. There's very little scope for offloading work to the CPU before
+the machine starts swapping.
+
+All this is a good incentive to keep the jobs small and be selective about what
+I put in the context window!
+
+Even within these limits, I'm starting to have really good success with models
+like Qwen3.8-27B on coding tasks. The proviso is that they work in small
+increments toward a xref:garden::big-design-up-front.adoc[big up-front design].
+By the time a local model gets involved, the difficult decisions have already
+been made, and it only has to concern itself with the next step.
 
 == Experiments
 
