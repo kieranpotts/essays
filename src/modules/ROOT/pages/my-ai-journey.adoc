@@ -585,9 +585,30 @@ when I'm not.
 
 == Away from the keyboard
 
-For genuinely xref:garden::away-from-keyboard.adoc[away-from-keyboard] work, I've
-been developing a separate harness around Pi, which I've called
-{link-genie}[Genie].
+The third way of working is to set an agent off on a job and walk away. I'm
+still feeling my way with this one.
+
+=== Nobody to ask
+
+When I'm around, an agent that isn't sure about something can ask me. When I'm
+xref:garden::away-from-keyboard.adoc[away from the keyboard], it's liable to
+pick whichever answer seems most likely and carry on. Everything it does from
+then on is built on that guess. I could come back to several hours' work, all of
+it perfectly consistent and all of it wrong.
+
+So I have to put the effort in beforehand. The jobs I can leave an agent to do
+on its own are the ones where the difficult questions have already been
+answered, and the answers written down.
+
+It's also why most of my skills tell the agent to give up if it's missing
+something essential. I'd much sooner come back to a note explaining why the job
+hasn't been done than to a job that's been done on a false assumption.
+
+=== Nobody to stop it
+
+Nor is there anyone around to notice if the agent starts doing something it
+shouldn't. So for this kind of work, I've been developing a separate harness
+around Pi, which I've called {link-genie}[Genie].
 
 One of the design considerations for Genie was Simon Willison's
 {link-willison}[lethal trifecta]. Give an agent access to private data, expose
@@ -601,9 +622,11 @@ I don't think it's possible to rule out prompt injection altogether. But
 xref:garden::lethal-trifecta.adoc[break the trifecta], by removing any one of
 the three ingredients, and this particular attack no longer works.
 
-In Genie, I've taken away the agent's ability to browse the web and run arbitrary
-commands. When I'm at the keyboard, I am the control. When I'm not, the agent
-gets no route to the outside world.
+In Genie, I've taken away the agent's ability to browse the web and run
+arbitrary commands. When I'm at the keyboard, I am the control. When I'm not,
+the agent gets no route to the outside world.
+
+=== Inside Genie
 
 image::diagrams/genie-architecture.svg[opts=inline]
 
@@ -618,30 +641,32 @@ single project directory. The gateway between the two has access to the host's
 Docker socket, which it needs to start the server, so there's still a highly
 privileged component in this arrangement.
 
-Requests to language models go via a LiteLLM proxy on the host. This is where I
-keep the API keys, so they never enter the agent's container. It's also the one
-way out: if I choose a cloud-hosted model, whatever the agent reads goes to that
-model's provider.
-
-Two further Pi extensions screen for potential secrets and keep a record of the
-agent's activities.
+Requests to language models go via a LiteLLM proxy on the host. The agent is
+given a key to the proxy, but it never sees the credentials for any of the
+services behind it. The proxy is also the one way out: if I choose a
+cloud-hosted model, whatever the agent reads goes to that model's provider.
 
 What Genie doesn't do is ask for my approval. The agent modifies files without
 prompting me, because a prompt with nobody there to answer it is theater, not a
-control. The audit trail has to stand in for my attention.
+control. Instead, one Pi extension flatly refuses to open any file with a name
+that suggests it contains secrets, and it blanks out anything that looks like an
+API key in the files that the agent does read. Another keeps a log of every file
+the agent reads or changes. The log has to stand in for my attention.
 
 From my point of view, Genie is just another command-line program. I pass it a
 prompt and it writes its response to standard output, so I can incorporate it
 into ordinary shell scripts. It confines the agent to the current project
-directory, and it flatly refuses to run on `/` or on my home directory.
+directory, and it won't run at all on `/` or on my home directory.
+
+=== The price of isolation
 
 There's a fairly obvious drawback to all this. Ordinarily, I go to great lengths
 to enable my agents to verify their own work. Here, I've gone to equally great
 lengths to prevent them from running my tests!
 
 For the time being, Genie is limited to jobs that involve only reading and
-editing files. Any builds and tests have to be run separately. It's very much a
-work in progress.
+editing files. Any builds and tests have to be run separately, by a script or by
+me when I get back. It's very much a work in progress.
 
 Eventually, I'd like to route more of my model traffic through the proxy. This
 would give me one place to manage spending limits, restrict the use of
