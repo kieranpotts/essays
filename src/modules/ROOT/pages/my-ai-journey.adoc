@@ -85,20 +85,22 @@ the same general-purpose model every time. What makes an agent a specialist is
 the xref:garden::agent-skills.adoc[skill] I give it, which is a few pages of
 instructions for doing one particular job.
 
-I have 27 of these skills so far. Some cover the main steps in the cycle. Others
-are for jobs that crop up from time to time, such as diagnosing a bug, running a
-threat modeling workshop, or writing a bit of throwaway code to settle a design
-question.
+I maintain a {link-skills}[library of these skills], with 27 in it so far. Some
+cover the main steps in the cycle. Others are for jobs that crop up from time to
+time, such as diagnosing a bug, running a threat modeling workshop, or writing a
+bit of throwaway code to settle a design question. I've deliberately kept them
+independent of one another. The design skill, for example, has no knowledge of
+the planning skill.
 
 I don't bother telling an agent that it's a skeptical staff engineer. The
 evidence that this sort of thing helps is pretty thin. I'd rather spell out what
 the job involves, what the agent should have produced by the end of it, and
 where to stop.
 
-The design agent, for example, isn't allowed to break the work down into tasks.
-The planning agent mustn't make architectural decisions. The coding agent
-implements one step of the plan, and if it comes across an unrelated bug along
-the way, it's supposed to report it and leave it alone.
+The design agent isn't allowed to break the work down into tasks. The planning
+agent mustn't make architectural decisions. The coding agent implements one step
+of the plan, and if it comes across an unrelated bug along the way, it's
+supposed to report it and leave it alone.
 
 Most of my agents are told not to ask me questions, either. If the specification
 is missing something that the design depends on, I want the design agent to down
@@ -200,52 +202,95 @@ particular piece of work? Where can it go to find out more?
 
 In my experience, much of what goes by the name of
 xref:garden::context-engineering.adoc[context engineering] boils down to good
-documentation.
+documentation. Nearly every step in my process begins with an agent reading what
+earlier agents wrote down. If something isn't in the documentation, then as far
+as the next agent is concerned, it never happened.
 
-Nearly all my code repositories now have an `AGENTS.md` file in the root
-directory. Typically, this contains a brief description of the project, a guided
-tour of the directory structure, instructions for building and testing the
-software, and links to the relevant technical standards, with notes on when to
-refer to each.
+=== Write everything down
 
-I've also been developing a collection of template Git repositories for
-maintaining other project documentation under
-xref:garden::version-control.adoc[version control]:
+So I try to capture everything. I want a record of what the software does, of
+course, but also of the ideas we had for it, the decisions we took, the options
+we turned down, the order in which we intend to do the work, and the risks we've
+chosen to live with.
 
-// * *{link-tpl-specs}[Specs].* What the system does, in business terms.
-
-// * *{link-tpl-rfc}[RFCs].* How significant technical decisions were made, and
-//   why.
-
-// * *{link-tpl-design}[Design docs].* What the system looks like in production.
-
-// * *{link-tpl-plans}[Plans].* When, and in what order, the work gets done.
-
-// * *{link-tpl-audits}[Audits].* Point-in-time evaluations of the as-built
-//   architecture.
-
-// * *{link-tpl-risks}[Risks].* The security and privacy risks the system carries.
+I've been developing a collection of template Git repositories to keep all this
+in. There are seven of them so far. Three look at the system as it is today,
+covering its requirements, its architecture, and its security and privacy risks.
+Two look ahead, to what we might build next and the order in which we'll deliver
+it. The other two are archives, one of technical decisions and the other of
+architecture audits.
 
 Each type of document has its own lifecycle. A proposal to change the
 requirements, for example, moves from draft to proposed to accepted to released.
 The templates come bundled with little agent skills for managing these
 transitions.
 
-I can branch, diff, review, and merge proposed changes to a system's
-requirements in exactly the same way as changes to its program code. I get an
-audit trail for free, and the means to roll back a decision I've come to regret.
+This may sound like an awful lot of paperwork for a personal project. It would
+be, if I had to write it all myself. But in this way of working, the documents
+_are_ the work. The design agent hasn't finished its job until it's written a
+decision record. My part is to read it, argue with it, and put it right.
 
-Separately, I maintain a {link-skills}[library of general-purpose agent skills]
-for doing the work itself — specifying, designing, planning, coding, testing,
-reviewing, and so on.
+The document outlives the session that produced it. I might hand a design to a
+planning agent six weeks later, using a different model in a different tool. Or
+I might decide, having read the design, to knock the whole idea on the head.
+Even then, I'd want to keep a record of why.
 
-I've deliberately kept all these skills independent of one another. The design
-skill has no knowledge of the planning skill. Its output is a document that I
-can read, comment on, and amend. When I'm happy with it, I can supply it as
-xref:garden::context.adoc[context] to an agent doing the planning. I might do
-that six weeks later, using a different model in a different tool.
+=== Keep it on disk
 
-Or I might decide, having read the design, to knock the whole idea on the head.
+Wherever possible, I keep all this in plain text files on my local disk, where
+my agents can get at it as easily as they can the code.
+
+Coding agents are already very good at finding their way around a file system.
+They can search a decision log in exactly the same way as they search the source
+code, and follow a link from a requirement to the design that satisfies it. If
+the same information were in a wiki or an issue tracker, the agent would need an
+integration, a set of credentials, and a network connection just to read it.
+That's more to go wrong, and more for me to secure.
+
+I also get to keep everything under
+xref:garden::version-control.adoc[version control]. I can branch, diff, review,
+and merge proposed changes to a system's requirements in exactly the same way as
+changes to its program code. I get an audit trail for free, and the means to
+roll back a decision I've come to regret.
+
+Some of the conversation still goes on elsewhere, in pull requests for example.
+But whatever we conclude has to find its way back into the files, because that's
+where the next agent will look.
+
+=== Decisions as context
+
+When I wrote about decision logs in 2024, I was thinking of people who might
+want to look back and find out why something was done. Now they're also
+xref:garden::context.adoc[context] for the next decision.
+
+Show an agent some unfamiliar code and it'll soon work out what the code does.
+What it can't tell is whether that odd-looking function is a mistake or a
+deliberate workaround. Nor does it know that we've already considered the
+elegant solution it's about to suggest, and that we had a good reason for
+turning it down.
+
+Give it the decision log, and it can pick up the argument where we left off. It
+might even spot that our reasons no longer hold, which is more useful still.
+Each decision we record gives the next agent a little more to go on.
+
+The other documents help in much the same way. The last architecture audit can
+tell a design agent where the weak spots are, and the risk register can tell it
+where to tread carefully.
+
+Writing everything down doesn't mean making every agent read everything. That
+would lead straight back to context rot. Nearly all my code repositories now
+have an `AGENTS.md` file in the root directory. Typically, this contains a brief
+description of the project, a guided tour of the directory structure,
+instructions for building and testing the software, and links to the relevant
+technical standards, with notes on when to refer to each. The agent starts from
+there and looks up the rest as it needs it.
+
+All this depends on the documentation being right. A person who comes across an
+out-of-date document may well smell a rat. An agent is more likely to take it at
+its word. So in my templates, the main branch of the design docs describes
+what's running in production, and a change to them isn't merged until the
+corresponding code is live. There's also a skill for comparing the design docs
+with the real system, to find out where the two have drifted apart.
 
 == Version control
 
