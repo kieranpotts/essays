@@ -133,9 +133,6 @@ Separately, I maintain a {link-skills}[library of general-purpose agent skills]
 for doing the work itself — specifying, designing, planning, coding, testing,
 reviewing, etc.
 
-The skills are gradually accumulating checks of their own, too. There's a
-validator script that every skill has to pass.
-
 One design decision I've made is to keep all these skills independent of one
 another. The design skill has no knowledge of the planning skill. The output
 from one is a document which I can read, comment on, amend, and, when I'm happy
@@ -175,7 +172,7 @@ machine.
 
 I ought to confess that I've relaxed this rule recently, for the convenience of
 being able to use Git from within the container myself. On my personal projects,
-I now instruct agents, via `AGENTS.md`, to leave my changes unstaged and
+I now instruct agents, via `AGENTS.md`, to leave their changes unstaged and
 uncommitted unless I explicitly ask them to do otherwise.
 
 They _mostly_ do as they're told.
@@ -207,23 +204,23 @@ so that I need to trust them less.
 
 == In conversation
 
-I have three quite distinct ways of working with AI coding agents. What sets
-them apart is how closely I'm watching.
+I have three distinct ways of working with AI coding agents. What sets them
+apart is how closely I'm watching.
 
 For the development of substantial new features, I'm very much _at the keyboard_.
 I'm in almost continuous conversation with an agent, trying out ideas, reviewing
 its work as it goes along, and frequently changing my mind. I mostly use
 {link-claude-code}[Claude Code] for this, in VS Code, Zed, or a terminal.
 
-Claude Code does rather a lot behind the scenes to manipulate the context. That
-suits me well enough when I'm there to steer, but I find it makes a poor
-foundation for repeatable workflows.
+Claude Code does a lot behind the scenes to manipulate the context. That suits
+me well enough when I'm there to steer, but I find it makes a poor foundation
+for repeatable workflows.
 
 == In the next pane
 
 Then there are lots of little incremental improvements I can make to my
-software, each of which I can describe quite precisely and leave an agent to get
-on with while I do something else. I'm finding the smaller language models I can
+software, each of which I can describe precisely and leave an agent to get on
+with while I do something else. I'm finding the smaller language models I can
 run on my own workstation are particularly good for this sort of work.
 
 For these jobs, I mostly use {link-pi}[Pi] in a terminal multiplexer. (I've been
@@ -243,8 +240,8 @@ context window fills up. I've settled on a context window of 32,768 tokens for
 most of my local models. There's very little scope for offloading work to the
 CPU before the machine starts swapping.
 
-All of which is quite a good incentive to keep the jobs small and be selective
-about what I put in the context window!
+All of which is a good incentive to keep the jobs small and be selective about
+what I put in the context window!
 
 My aim is to use the cheapest model that can reliably do a particular job. I
 make that choice for each step in the process, not for the project as a whole,
@@ -260,11 +257,11 @@ I tried several other harnesses, OpenCode among them, before settling on Pi
 because of the ease with which I could adapt it to my own ends.
 
 Pi is closer to a framework for building your own harness than to a finished
-product. Its system prompt is under 1,000 tokens, roughly a tenth of the size of
+product. Its system prompt is under 1,000 tokens, a fraction of the size of
 Claude Code's, and I can replace it entirely if I want to. There are no
-subagents, no plan mode, and no to-do list, all by design. If I want any of these
-things, I can install a third-party package or ask a capable model to write me
-an extension.
+subagents, no plan mode, and no to-do list, all by design. If I want any of
+these things, I can install a third-party package or ask a capable model to
+write me an extension.
 
 Nor does Pi have any security controls out of the box. This, too, is deliberate.
 Most harnesses ask you to approve each action. Before long, you're pressing
@@ -386,14 +383,12 @@ things with it. I wouldn't mount my SSH keys like this on a commercial project.
 === Portability
 
 I've invested a ridiculous amount of time in evaluating and customizing these
-tools. I expect that one of them will eventually emerge as the industry
-favorite, much as VS Code has among code editors. In the meantime, a model can be
-deprecated, repriced, or quietly degraded, and a harness can change direction or
-disappear altogether. So I've been careful to keep as much of my work as
-possible portable between them. I can take my skills, document templates, and
-technical standards with me when I change tools. Even my `CLAUDE.md` files are
-typically one-liners importing the contents of the corresponding `AGENTS.md`
-files.
+tools. But a model can be deprecated, repriced, or quietly degraded, and a
+harness can change direction or disappear altogether. So I've been careful to
+keep as much of my work as possible portable between them. I can take my skills,
+document templates, and technical standards with me when I change tools. Even my
+`CLAUDE.md` files are typically one-liners importing the contents of the
+corresponding `AGENTS.md` files.
 
 Claude Code is the exception I've made to this rule, since it ties me to one
 vendor's models. I can live with that because nearly everything I've built
@@ -404,8 +399,8 @@ around it would carry over to another harness.
 I've dabbled in xref:garden::loop-engineering.adoc[loop engineering], too. I
 built a little workflow engine for running sequences of agent tasks interspersed
 with conventional automation, all configured in YAML. In such an arrangement, I
-could quite happily automate the committing of changes to version control. A
-script would do it at a predetermined point in the workflow.
+could happily automate the committing of changes to version control. A script
+would do it at a predetermined point in the workflow.
 
 I shelved this project when I realized I didn't actually have a use for it!
 
